@@ -1069,6 +1069,110 @@ body[data-motion=full] #catch-basket.caught svg{animation:catchBounce .32s ease-
 body:not([data-motion=full]) .catch-plus{animation-name:catchFade}
 @keyframes catchFade{to{opacity:0}}
 
+/* A single inset layer keeps all scenery behind the interactive kitten. */
+.pet-sky .cat-room{
+  --cr-board:#ffd5a7;--cr-wood:#fac793;--cr-trim:#f6c08f;--cr-light:#fff5dc;
+  --cr-line:#d99e75;--cr-frame:#d69c6d;--cr-ray:#fff8b75c;
+  --cr-sky:#81d6ff;--cr-sky-low:#e9fbff;--cr-tree:#83c88c;--cr-house:#ffe4b8;
+  --cr-roof:#ee9b81;--cr-glow:#7f94bb;--cr-fabric:#86cfbf;--cr-seam:#568f8b;
+  --cr-pad:#ffe0c3;--cr-pad-edge:#f49883;--cr-pad-stitch:#d67a6c;--cr-bulb:#ffd06b;
+  --cr-paper:#ffdcbe;--cr-haze:#fff1da;--cr-stripe:#ffd1a839;
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:repeating-linear-gradient(90deg,transparent 0 15px,var(--cr-stripe) 15px 28px),
+             linear-gradient(155deg,var(--cr-haze),var(--cr-paper) 75%);
+}
+.pet-sky[data-night=true] .cat-room{
+  --cr-board:#ae7592;--cr-wood:#a36e8b;--cr-trim:#af859a;--cr-light:#ebc2bb;
+  --cr-line:#885b7a;--cr-frame:#926177;--cr-ray:#9fc6ff35;
+  --cr-sky:#252d6d;--cr-sky-low:#9984c1;--cr-tree:#476695;--cr-house:#8378a3;
+  --cr-roof:#ba7398;--cr-glow:#ffdf91;--cr-fabric:#5e669d;--cr-seam:#484372;
+  --cr-pad:#f0c2c0;--cr-pad-edge:#c06d88;--cr-pad-stitch:#9b5c75;--cr-bulb:#fff2aa;
+  --cr-paper:#856295;--cr-haze:#524879;--cr-stripe:#dbcaff0e;
+}
+.cat-room svg{display:block;position:absolute;fill:none;stroke:none}
+.cat-room .cat-parquet{bottom:0;left:0;width:100%;height:33%}
+.cat-room .cat-window{left:0;bottom:31%;width:42%;height:49%}
+.cat-room .cat-lights{right:0;top:20%;width:36%;height:21%}
+.cat-room .cat-post{right:1%;bottom:15%;width:23%;height:41%}
+.cat-room .cat-pot{left:1%;bottom:12%;width:21%;height:31%}
+.cat-room .cat-pillow{left:0;bottom:0;width:100%;height:22%}
+.cat-room .cat-pm,.pet-sky[data-night=true] .cat-am{display:none}
+.pet-sky[data-night=true] .cat-pm{display:block}
+.pet-sky[data-night=true] .cat-pot,.pet-sky[data-night=true] .cat-post{filter:saturate(.83) brightness(.84)}
+#pet-friend .cat-welcome{width:100%;height:100%;stroke:none;fill:none;overflow:visible;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  body[data-motion=full] .cat-dangle{transform-origin:26px 30px;animation:shToySwing 4.8s ease-in-out infinite}
+  body[data-motion=full] .cat-peek{animation:shKittenPeek 5.4s ease-in-out infinite}
+}
+@keyframes shToySwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes shKittenPeek{0%,36%,56%,100%{transform:translateY(0)}42%,48%{transform:translateY(12px)}52%{transform:translateY(-4px)}}
+
+/* Coat swatches and felt kitten layers share palettes. */
+[data-coat=ginger]{--fur:#ffb662;--stripe:#d97035;--patch:#ffb662;--iris:#88a65d}
+[data-coat=calico]{--fur:#ffad57;--stripe:#ce753f;--patch:#48414a;--iris:#82bf94}
+[data-coat=smoke]{--fur:#c6d3df;--stripe:#75849e;--patch:#c6d3df;--iris:#6cc9d2}
+[data-coat=tux]{--fur:#413d4f;--stripe:#332c3b;--patch:#413d4f;--iris:#e5ac42}
+.bun-tail{transform-origin:168px 188px}
+.bun-look{transform-origin:126px 136px}
+[data-mood=happy] .sugar-bun:not([data-bun]) .bun-ear-l{rotate:-4deg}
+[data-mood=happy] .sugar-bun:not([data-bun]) .bun-ear-r{rotate:4deg}
+#pet-friend:not([data-mood=sleep]) .sugar-bun:not([data-bun]) .bun-look{transform:rotate(calc(5deg * var(--look-x,0))) translateY(calc(4px * var(--look-y,0)))}
+#pet-friend .sugar-bun:not([data-bun]) .bun-gaze{transform:translate(calc(5px * var(--look-x,0)),calc(3px * var(--look-y,0)))}
+#pet-friend{touch-action:none}
+body[data-motion=full] .bun-look,body[data-motion=full] .bun-gaze{transition:transform .15s ease-out}
+body[data-motion=full] #pet-friend:not([data-mood=sleep]) .bun-tail{animation:catFlick 2.8s ease-in-out infinite}
+@keyframes catFlick{0%,100%{transform:rotate(0)}35%{transform:rotate(-18deg)}55%{transform:rotate(-12deg)}70%{transform:rotate(-16deg)}}
+#pet-id{gap:5px}
+#pet-level{padding-inline:7px}
+#pet-read{margin-left:0}
+#pet-id.long-name #pet-name{font-size:16px}
+#pet-id.long-name #pet-read svg,#pet-id.long-name .coat-swatch{display:none}
+#pet-id.long-name #pet-level{font-size:11px;padding:3px 5px}
+#pet-id.long-name #pet-read{padding-inline:6px}
+#pet-id.long-name #pet-rename{height:27px;width:27px}
+#pet-coat{font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;padding:0 6px;min-height:36px;white-space:nowrap;margin-left:auto;background:#fff2dd;border:1px solid #efcf9a;border-radius:13px;color:#844621}
+.coat-swatch{display:block;width:15px;height:15px;background:conic-gradient(var(--patch) 0 35%,white 35% 66%,var(--fur) 66%);border:1px solid #85503772;border-radius:50%}
+#cat-coats,#chase-room{grid-column:1/-1}
+#cat-coats{text-align:center;padding:20px 15px;background:linear-gradient(#ffecd8,#fffbf7)}
+#cat-coats h2{font-size:20px;margin:0 0 14px}
+#coat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#coat-list button{background:#fffaf5;border:2px solid #efd8c3;padding:10px 3px;border-radius:19px;color:#674536;position:relative}
+#coat-list button[aria-pressed=true]{background:#ffe2dc;border-color:#d45d77;color:#8e2848}
+#coat-list button[aria-pressed=true]:after{content:"✓";position:absolute;right:4px;top:4px;color:white;background:#c74362;border-radius:50%;width:21px;height:21px;font-size:14px;font-weight:800}
+#coat-list svg{height:clamp(75px,14vh,125px);margin-bottom:5px}
+#cat-coats p{font-size:13px;color:#805343;margin:11px 0}
+#coat-back,#chase-back{font-size:14px;padding:0 16px;min-height:38px;background:#b53e5e;color:white;border-radius:17px;font-weight:700;box-shadow:0 3px #8c3551}
+#coat-back{width:80%}
+#cat-follower{position:fixed;z-index:85;inset:0;width:100%;height:100%;height:100dvh;pointer-events:none;user-select:none}
+body.playing #cat-follower{opacity:.7}
+#chase-room{display:grid;grid-template-rows:auto 1fr auto auto;height:min(680px,calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-height:270px;background:#fff6ed;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chase-room header{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.chase-mat{position:relative;overflow:hidden;isolation:isolate;background:repeating-linear-gradient(0deg,#fbcd98 0 2px,transparent 2px 50px),repeating-linear-gradient(90deg,#ffd69e 0,#ffe6c5 170px,#f3bf87 170px 172px,#ffdcac 172px 334px)}
+.chase-mat:before,.chase-mat:after{content:"";position:absolute;inset:4.5% 5%;border-radius:32% / 24%;z-index:-1}
+.chase-mat:before{border:4px solid #c17459;box-shadow:0 4px 0 #c1815c38,inset 0 0 0 9px #ffad92,inset 0 0 0 12px #fff9d9;background:radial-gradient(#ea946c50 1.3px,transparent 1.6px) 0 0/17px 17px,radial-gradient(ellipse,#fffae4,#ffdbbb)}
+.chase-mat:after{inset:calc(4.5% + 19px) calc(5% + 19px);border:2px dashed #dc9563b5}
+#chase-pad{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-4px}
+#chase-room p{font-size:13px;font-weight:500;text-align:center;color:#765147;padding:0 5px 13px}
+#chase-room #chase-words{font-size:15px;color:#993b53;font-weight:700;padding:11px 5px 5px}
+@media(max-width:380px),(max-height:740px){
+ #pet-read svg{display:none}
+ #pet-house #pet-name{font-size:16px}
+ #pet-id{gap:4px}
+ #pet-coat{font-size:12px;padding-inline:5px}
+ #pet-level{padding:3px 4px}
+}
+@media(max-width:340px),(min-width:550px) and (max-width:620px) and (max-height:500px){
+ .coat-swatch{display:none}
+ #pet-rename{height:27px;width:27px}
+}
+@media(max-height:500px) and (min-width:550px){
+ #coat-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #cat-coats{padding:10px}
+ #chase-room header{padding:5px 12px}
+ #chase-room #chase-words{padding:4px 0}
+ #chase-room p{padding-bottom:5px}
+}
+
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="星糖跳棋">
@@ -1101,6 +1205,7 @@ body:not([data-motion=full]) .catch-plus{animation-name:catchFade}
     <div class="tools-popup">
       <div class="tool-actions"><button type="button" class="smallbtn" id="audio-toggle" aria-pressed="true"><svg aria-hidden="true"><use href="#sound"/></svg><span>声音开</span></button><button type="button" class="smallbtn" id="help"><svg aria-hidden="true"><use href="#book"/></svg>玩法</button></div>
       <label class="touch-pref" hidden>震动反馈<input type="checkbox" role="switch" id="touch-toggle" checked></label>
+      <label class="touch-pref">猫猫跟随<input type="checkbox" role="switch" id="cat-toggle"></label>
       <label class="touch-pref">动作效果<select id="motion-style"><option value="auto">跟随系统</option><option value="full">完整动作</option><option value="lite">精简动作</option></select></label>
       <div class="home-tools">
         <label class="touch-pref">思考时间<select id="time-mode" aria-label="每回合思考时间"><option value="30">每回合 30 秒</option><option value="off">不限时</option></select></label>
@@ -1189,7 +1294,7 @@ body:not([data-motion=full]) .catch-plus{animation-name:catchFade}
 </dialog>
 <dialog id="rules"><div class="dialoghead"><h2>怎么玩</h2><button class="close" id="close" aria-label="关闭玩法"><svg><use href="#x"/></svg></button></div>
   <h3>思考时间</h3><p>人机对战、同机双人和闯关中，每人每回合有 30 秒，连跳共用时间。最后 5 秒会变色。超时自动走一步，正在连跳则收步。暂停、切到后台和播放动画时停表。选角页的「更多」里可以改成不限时。</p>
-  <h3>宠物小屋</h3><p>轻敲星星蛋，给小兔起个名字。小兔会饿、会困，也会想你。看它的表情和心愿，陪它吃饭、玩球、洗澡或小睡。点「日记」查看成长和能解锁的模样。接星星、完成心愿都能得星饼。亲自走棋并完成一局对战或闯关，输赢都能带回 2 块星饼。星饼和星糖分开计算。</p>
+  <h3>宠物小屋</h3><p>把纸箱里的小猫带回家，点「换毛色」试试四种花色。喂小鱼、摸头、洗澡或哄它小睡。点「逗猫」，移动鼠标或轻点屏幕让它追红点，拖动时它会推毛线球。「更多」里可以开启猫猫跟随，陪你下棋。点「日记」查看成长记录。接星星、完成心愿都能得星饼。亲自走棋并完成一局对战或闯关，输赢都能带回 2 块星饼。星饼和星糖分开计算。</p>
   <h3>大师对弈</h3><p>选角后点「闯关」。你执橙先手，在规定步数内抢先让六枚棋子全部入营。绿方会主动走棋，连跳只算一步。点灯泡看提示，暂停后可以重来。过关记录保存在当前浏览器里。</p>
   <h3>收集星糖</h3><p>完成每日任务、赢得勋章、首次过关或发现彩蛋，都会自动获得星糖。打开「星糖册」查看线索，换上喜欢的棋盘。演示、练习和继续残局不计奖励。同机双人共用一本星糖册。</p>
   <h3>把玩偶送到对面</h3><p>一号玩家从橙色营地出发，二号玩家或电脑从绿色营地出发。先把六枚棋子送到对面营地就赢了。头像旁的小旗记录入营数，闪电代表能量。</p>
@@ -5621,11 +5726,12 @@ const StarHopClock=(()=>{
   return {create};
 })();
 
-// Tangtang, the strawberry-milk lop. No sprite ids: the miniature and the
+// Tangtang, the little tabby. No sprite ids: the miniature and the
 // interactive drawing can coexist, including in a second open dialog.
 const StarHopPetArt=(()=>{
   'use strict';
-  const ink='#633b39',fur='#fffcf5',shade='#f7dcd9',pink='#ffacb4',rose='#d96d7d';
+  const coat='var(--fur,#ffb25b)',tab='var(--stripe,#d97837)',other='var(--patch,#ffb25b)',iris='var(--iris,#7d9f78)';
+  const ink='#523333',fur='#fffcf5',shade='#f7dcd9',pink='#ffacb4',rose='#d96d7d';
   const p=(d,f='none',s=ink,w=3.4)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
   const fill=(d,c)=>p(d,c,'none');
   const oval=(x,y,rx,ry,c,s='none',w=3.4)=>
@@ -5639,11 +5745,13 @@ const StarHopPetArt=(()=>{
     p('M-10-3L-5-4-1-11','none','#fff5a4',3.5);
   const glint=fill('M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11','#ffca49')+
     oval(0,0,2.1,2.6,'#fffae6');
-  const ear=p('M96 55C87 31 69 25 51 33 25 45 11 91 16 115 19 134 36 143 52 134 65 127 67 108 71 91Q75 66 96 55Z',fur)+
-    fill('M20 103Q21 134 39 130 53 127 57 107L69 61 81 54 65 116C59 142 17 146 20 103',shade)+
-    fill('M62 49C37 56 18 119 38 122 56 124 47 88 63 63Q72 47 62 49','#ffc5c8')+
-    p('M39 101Q40 85 48 72','none','#ffa7b3',4)+
-    oval(33,110,2.2,4,'#fff1e6');
+  const ear=side=>p('M52 91C46 73 41 19 51 10Q62 3 108 39L89 75Z',side,ink,4)+
+    p('M58 69Q51 43 56 22Q67 22 91 44Z','#ffaba8','#ad5f56',2.4)+
+    fill('M60 50L78 58 66 59 70 71 55 74Z','#ffe5cc')+
+    p('M53 15L59 15','none','#fff8dc',3);
+  const tail=part('tail',p('M158 184Q210 199 222 159C226 140 239 138 241 151C245 187 213 216 156 201Z',coat,ink,3.6)+
+    p('M201 182Q208 187 210 198M219 167Q228 173 234 175','none',tab,8)+
+    fill('M224 160C229 144 238 137 240 153L239 164Z',fur));
   const bow=p('M1-3Q-19-25-23-10Q-29 11-18 13L0 7Q21 24 23 7Q30-17 10-9Z','#91e5d5',ink,3.7)+
     p('M-15-3L-5 1M7 3L14 4','none','#3caeaa',3.1)+
     oval(1,1,7,7,'#fff29b',ink,3.3)+oval(-16,-8,3.5,2.2,'#e2fff8');
@@ -5658,22 +5766,28 @@ const StarHopPetArt=(()=>{
   const paw=p('M0-14C-12-16-19-5-16 6Q-14 17-3 18 11 20 14 8 18-5 7-12',fur)+
     fill('M-15 3Q-8 20 12 8 7 19-5 16-14 14-15 3',shade)+
     p('M-4-13Q-2-10-3-8M3-12Q4-10 3-8','none','#a77268',1.65);
-  const eye=oval(0,0,9.4,11.7,'#42282a')+oval(0,6,6.4,4,'#7d4840')+
-    oval(-3.5,-4.6,3.7,4,'#fff')+oval(3.3,3.6,1.9,1.8,'#fff9ec');
+  const eye=oval(0,0,12.7,14.9,'#41292b')+oval(0,1,10.9,12.4,iris)+oval(0,-1,8.9,11.3,'#2d232a')+
+    oval(-4.4,-5.4,4.6,4.7,'#fff')+oval(4.1,4.2,2.25,2.2,'#fff9ec')+
+    p('M-5 10Q0 13 5 10','none','#ffebaf',1.7);
   const smile=p('M90 96Q98 83 107 96M145 96Q154 83 162 96','none','#4b2c2d',4.1);
   const cheeks=pair(oval(78,111,15,8.5,'#ffdde0')+oval(78,111,12,7,pink)+
     p('M72 110L71 113M79 109L77 113M85 109L83 112','none',rose,1.9));
-  const face=p('M59 70C66 44 88 30 111 29Q106 20 122 26Q139 17 138 29C169 29 192 52 196 80C210 99 204 123 188 134 164 150 89 150 64 134 48 123 42 99 56 80Z',fur)+
-    fill('M51 104C61 142 99 136 126 139 157 137 191 144 201 104Q201 145 126 144 55 145 51 104',shade)+
-    p('M73 66Q80 52 95 47','none','#fff',6.4);
-  const mouth=p('M116 109Q120 115 126 108Q132 115 136 109','none',ink,2.9)+
-    p('M122 103Q126 101 130 103Q126 111 122 103','#f18b89',ink,2);
+  const face=p('M44 87C44 46 82 26 116 28L111 23Q119 21 129 26L139 22 138 28C181 28 205 55 208 86L215 94 209 97 216 106 207 107C203 134 170 147 126 147S50 134 45 107L36 106 43 97 37 94Z',fur,ink,3.9)+
+    fill('M48 107Q75 145 126 139T204 107C200 135 169 145 126 145S55 134 48 107',shade)+
+    fill('M46 88Q45 43 103 31L119 30 115 24 129 28 135 25 135 32Q124 40 120 57C114 81 84 85 70 91Q59 95 46 100L47 95 41 94Z',coat)+
+    fill('M122 30Q136 24 136 26L136 30C171 29 205 49 206 88L211 93 205 97 206 100Q189 94 172 89C138 84 138 68 129 55L124 53Z',other)+
+    fill('M104 34Q108 49 116 51Q114 36 111 32ZM121 30Q121 48 126 51Q132 44 130 29ZM138 31L135 50Q144 47 146 32Z',tab)+
+    pair(fill('M46 82Q58 88 70 78L49 71Z',tab)+
+      p('M68 110L31 101M66 117L28 120M68 123L41 137','none',ink,2.6))+
+    p('M72 61Q81 49 91 47','none','#fff8ddaa',4);
+  const mouth=p('M112 110Q119 121 126 110Q133 121 140 110','none',ink,3.2)+
+    p('M120 103Q126 100 132 103Q133 107 126 110Q120 107 120 103','#f79493',ink,2);
   const cookie=p(star,'#e99644',ink,2.8)+at(0,-1,p(star,'#ffcf73','#fff0bf',2),.82)+
     p('M0 6Q-10-1-6-4Q-3-7 0-3Q3-7 6-4Q10-1 0 6','#ff7f82','#bb6354',1.25)+
     oval(0,-10,1.25,1.25,'#c87f38')+oval(9,-1,1.25,1.25,'#c87f38')+oval(-9,-1,1.25,1.25,'#c87f38');
-  const ball=oval(0,0,18,18,'#ff91a7',ink,3)+
-    fill('M-16 4Q-3-5 6-15Q12-12 15-7Q12 4-7 15Q-14 12-16 4','#fff6cb')+
-    fill('M-7 15Q11 8 16-6Q19 4 12 11Q5 19-7 15','#70dcd6')+oval(-7,-8,4,3.5,'#fff');
+  const ball=oval(0,0,18,18,'#ffb664',ink,3)+
+    p('M-17 0Q-7-16 8-14M-16 6Q-10-9 14-9M-13 11Q-3-4 17-3M-7 15Q0 6 17 3M-1 17Q5 10 15 8','none','#c76a3a',2.2)+
+    p('M-17-2Q-4 0 3 16M-13-8Q2-3 10 13M-8-12Q6-7 15 6','none','#fff0af',3);
   const heart=p('M0 12C-24-3-7-17 0-7C7-17 24-3 0 12Z','#ff829b','#bd485c',1.9)+oval(-6,-5,2.5,1.5,'#ffe8da');
 
   // Form layers sit behind the old affection rewards, so no hat or scarf is lost.
@@ -5737,10 +5851,9 @@ const StarHopPetArt=(()=>{
     part('tired',at(222,49,zed,.71,15))+
     part('hungry',pair(p('M66 149L51 143M63 161L43 165','none','#c48344',4)));
 
-  const carrot=p('M-8-8C-26-21-8-35-4-19Q3-40 8-28Q11-26 8-18C22-30 28-13 9-8Z','#83dc7d','#406b38',2.8)+
-    p('M-16-4C-17-19 17-19 16-4Q11 21 0 26Q-10 22-16-4Z','#ff9037',ink,2.9)+
-    p('M-13 0L-6 0M12 6L6 6M-7 14L-3 14','none','#c76025',2.6)+
-    p('M-10-6Q-8-10 1-10','none','#ffe09b',3.4);
+  const fish=p('M-19 0Q-10-20 17-6L28-14 26 0 28 13 17 6Q-10 20-19 0Z','#7ecedf',ink,2.8)+
+    fill('M-17 1Q-6 3 17 1L16 5Q-8 17-17 1Z','#e9fbff')+
+    oval(-11,-2,2.4,2.4,ink)+p('M-4-10Q2-1-4 10M4-6L6-1 4 3M10-3L12 0 10 3','none','#3d7489',2.1);
   const bubble=oval(0,0,13,13,'#b8edffcd','#589ecd',2)+
     p('M-8-2Q-6-9 0-8','none','white',4)+p('M3 9L8 5','none','#f5cafd',3);
   const froth=p('M-35 10C-56-4-35-20-25-13C-20-33 12-32 13-15Q30-22 31-8C51-9 45 17 29 12Q21 22 4 14Q-11 16-15 12Q-30 16-35 10Z','#f3fdff','#62a3c9',2.8)+
@@ -5758,14 +5871,14 @@ const StarHopPetArt=(()=>{
       fill('M83 179Q126 196 169 179Q159 199 126 198 93 199 83 179',shade)+
       pair(p('M104 197C95 211 66 205 67 188 67 170 85 168 96 178Q107 190 104 197',fur)+
         at(85,190,oval(0,2,9.6,7.5,'#ffc8c8')+oval(-4,-7,2.6,2.7,pink)+oval(3,-7,2.6,2.7,pink),1,-21));
-    const head=part('ear-l',ear)+part('ear-r','<g transform="translate(252 0) scale(-1 1)">'+ear+'</g>')+
-      face+part('cheeks',cheeks)+part('eyes',at(99,93,eye,small?1.17:1)+at(153,93,eye,small?1.17:1)+part('happy',pair(at(99,93,glint,.67))))+
-      part('smile',smile)+part('nose',mouth)+feelings+formHead+at(66,55,clip,small?1.19:1,-19)+
-      (stage>=3?at(186,51,bow,.99,19):'')+(stage>=4?at(128,24,crown,.93,5):'');
+    const head=part('ear-l',ear(coat))+part('ear-r','<g transform="translate(252 0) scale(-1 1)">'+ear(other)+'</g>')+
+      face+part('cheeks',cheeks)+part('gaze',part('eyes',at(97,94,eye,small?1.07:1)+at(155,94,eye,small?1.07:1)+part('happy',pair(at(97,94,glint,.67)))))+
+      part('smile',smile)+part('nose',mouth)+feelings+formHead+at(64,64,clip,small?1:.85,-19)+
+      (stage>=3?at(188,60,bow,.85,19):'')+(stage>=4?at(128,24,crown,.93,5):'');
     const arms=part('paw-l',at(98,166,paw,1,27))+part('paw-r',at(154,166,paw,1,-27));
-    const snack=part('snack',part('feed',at(126,154,cookie,1.13))+part('meal',at(126,154,carrot,.89,33)));
-    const rabbit=part('self',formBack+body+formFront+(stage>=2?scarf:'')+
-      part('posture',part('head',head))+part('comet',at(230,138,clip,1.02,15))+part('sleep',quilt)+
+    const snack=part('snack',part('feed',at(126,154,cookie,1.13))+part('meal',at(122,154,fish,1.04,15)));
+    const kitten=part('self',tail+formBack+body+formFront+(stage>=2?scarf:'')+
+      part('posture',part('look',part('head',head)))+part('comet',at(230,138,clip,1.02,15))+part('sleep',quilt)+
       (!small?snack:'')+part('arms',arms)+part('messy',at(97,171,stain,.56,-22)));
     const props=small?'':part('gift',at(126,48,heart))+
       part('gift-l',at(60,90,heart,.61,-20))+part('gift-r',at(188,90,heart,.74,22))+
@@ -5775,7 +5888,7 @@ const StarHopPetArt=(()=>{
     return `<svg class="sugar-bun${small?' bun-mini':''}" viewBox="${view}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">`+
       (!small?part('shadow',oval(126,198,85,10,'#70435219')+oval(126,198,61,7,'#63365212')):'')+
       (!small&&stage>=4?part('twinkles',at(28,40,glint,1.1)+at(226,56,glint,.75)+at(215,30,glint,1)):'')+
-      rabbit+aura+props+(small?'':extras)+'</svg>';
+      kitten+aura+props+(small?'':extras)+'</svg>';
   }
   const active=new WeakMap();
   function react(root,action){
@@ -5805,16 +5918,29 @@ const StarHopPetArt=(()=>{
 const StarHopLife = (()=>{
   'use strict';
   const minute=60000, nap=5*minute;
-  const forms={baby:'奶团幼兔',junior:'长耳小兔',flower:'花园兔',comet:'流星兔',cloud:'云朵兔'};
+  const forms={baby:'奶猫',junior:'小猫',flower:'花园猫',comet:'流星猫',cloud:'云朵猫'};
+  const coats=Object.freeze({ginger:'橘白',calico:'三花',smoke:'银渐层',tux:'奶牛'});
+  const validCoat=id=>typeof id==='string' && Object.prototype.hasOwnProperty.call(coats,id);
   const paths={flower:['pet','meal'],comet:['play','catch'],cloud:['bath','rest']};
   const wishes=[
-    ['pet','bath','摸摸耳朵，再洗个泡泡澡'],
-    ['play','meal','玩球和吃胡萝卜'],
-    ['bath','play','陪我玩球，洗个泡泡澡'],
-    ['meal','pet','吃胡萝卜和摸摸耳朵'],
-    ['play','pet','一起玩球和摸摸耳朵'],
-    ['bath','meal','泡泡澡和脆脆胡萝卜']
+    ['pet','bath','摸摸头，再洗个泡泡澡'],
+    ['play','meal','玩毛线球，吃小鱼'],
+    ['bath','play','玩毛线球，洗泡泡澡'],
+    ['meal','pet','吃小鱼，摸摸头'],
+    ['play','pet','陪我玩毛线球、摸摸头'],
+    ['bath','meal','洗泡泡澡，吃小鱼']
   ];
+  const adopted='从纸箱里探出头的那天，你把我带回了家。';
+  const junior='尾巴长长啦！我从奶猫长成小猫啦。';
+  // Only rewrite complete V13 system entries. Leave names and other memories alone.
+  const memories=new Map([
+    ['咔嚓！从星星蛋里钻出来，第一眼就看见了你。',adopted],
+    ['耳朵长长啦！我长成了长耳小兔。',junior]
+  ]);
+  for(const [id,old] of Object.entries({flower:'花园兔',comet:'流星兔',cloud:'云朵兔'})){
+    memories.set('长大啦！我变成了'+old+'！','长大啦！我变成了'+forms[id]+'！');
+    memories.set('新模样解锁了，试试变成'+old+'吧！','新模样解锁了，试试变成'+forms[id]+'吧！');
+  }
   const date=ms=>{const d=new Date(ms);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();};
   const num=(n,d=0,limit=99999999)=>Number.isSafeInteger(n)&&n>=0&&n<=limit?n:d;
   const time=n=>num(n,0,8640000000000000);
@@ -5835,7 +5961,7 @@ const StarHopLife = (()=>{
     let words='';
     if(s.form==='baby' && s.bond>=6){
       s.form='junior';
-      words='耳朵长长啦！我长成了长耳小兔。';
+      words=junior;
     }
     if(s.days>=3 && s.bond>=20){
       const ranked=Object.keys(paths).sort((a,b)=>s.points[b]-s.points[a]);
@@ -5910,15 +6036,17 @@ const StarHopLife = (()=>{
       sick:r.sick===true,napUntil:time(r.napUntil)>stamp?Math.min(r.napUntil,stamp+nap):0,
       today:Array.isArray(r.today)?[...new Set(r.today.filter(v=>['meal','feed','pet','play','bath','rest','catch','heal'].includes(v)))]:[],
       wished:r.wished===true,high:num(r.high),won:num(r.won),
-      form:'baby',points:{},unlocked:[],
+      coat:validCoat(r.coat)?r.coat:'ginger',form:'baby',points:{},unlocked:[],
       history:Array.isArray(r.history)?r.history.filter(x=>x && time(x.at) && typeof x.text==='string').slice(0,12)
-        .map(x=>({at:x.at,text:x.text.slice(0,64)})):[]
+        .map(x=>({at:x.at,text:memories.get(x.text)||x.text.slice(0,64)})):[]
     };
     for(const [stat,start] of Object.entries({food:65,joy:82,energy:76,clean:71}))
       s[stat]=Number.isFinite(r[stat])?clamp(r[stat]):start;
-    for(const id of Object.keys(paths)){
-      s.points[id]=num(r.points?.[id]);
-      if(Array.isArray(r.unlocked)&&r.unlocked.includes(id))s.unlocked.push(id);
+    for(const id of Object.keys(paths))s.points[id]=num(r.points?.[id]);
+    if(Array.isArray(r.unlocked)){
+      for(const id of r.unlocked){
+        if(Object.keys(paths).includes(id) && !s.unlocked.includes(id))s.unlocked.push(id);
+      }
     }
     s.form=s.unlocked.includes(r.form)?r.form:s.bond>=6?'junior':'baby';
     if(old){
@@ -5941,16 +6069,22 @@ const StarHopLife = (()=>{
   }
   function act(s,action,now,score=0){
     advance(s,now);
+    if(typeof action==='string' && action.startsWith('coat:')){
+      const id=action.slice(5);
+      if(!validCoat(id))return '';
+      s.coat=id;
+      return '喵～今天是'+coats[id]+'猫！';
+    }
     if(action==='match'){
       s.cookies+=2;
       if(s.hatched)note(s,now,'一起下完一局棋，带回了 2 块星饼。');
       return '星饼 +2';
     }
     if(!s.hatched){
-      if(action!=='hatch')return '轻轻敲一下蛋壳吧！';
+      if(action!=='hatch')return '喵～带我回家吧！';
       s.hatched=true;s.stamp=now;
-      note(s,now,'咔嚓！从星星蛋里钻出来，第一眼就看见了你。');
-      return '你好呀！摸摸我的长耳朵吧～';
+      note(s,now,adopted);
+      return '喵～到家啦，摸摸我的头吧！';
     }
     if(s.unlocked.includes(action)){
       s.form=action;return '换上了'+forms[action]+'的模样！';
@@ -5964,9 +6098,9 @@ const StarHopLife = (()=>{
     const first=!s.today.includes(action);
     switch(action){
       case 'meal':
-        if(s.food===100 && !first)return '吃饱啦，胡萝卜留到下一顿！';
+        if(s.food===100 && !first)return '吃饱啦，小鱼留到下一顿！';
         s.food=clamp(s.food+50);s.energy=clamp(s.energy+8);
-        words='咔嚓咔嚓，胡萝卜好甜！';break;
+        words='舔舔爪子，小鱼真香！';break;
       case 'feed':
         if(!s.cookies)return '星饼吃完啦，来下一局棋吧！';
         s.cookies--;s.food=clamp(s.food+25);s.joy=clamp(s.joy+12);
@@ -5974,13 +6108,13 @@ const StarHopLife = (()=>{
       case 'pet':
         s.joy=clamp(s.joy+18);
         if(s.pet!==s.day){s.pet=s.day;bonus=1;}
-        words='嗯～耳朵这里也要摸摸。';break;
+        words='呼噜～下巴也要摸摸。';break;
       case 'play':
-        if(s.energy<12)return '快没力气啦，吃点萝卜再玩吧。';
+        if(s.energy<12)return '快没力气啦，吃条小鱼再玩吧。';
         s.energy=clamp(s.energy-10);s.food=clamp(s.food-6);
         s.clean=clamp(s.clean-9);s.joy=clamp(s.joy+28);
         if(s.play!==s.day){s.play=s.day;bonus=2;}
-        words='接住啦！球又弹回去了！';break;
+        words='喵，快来陪我玩！';break;
       case 'bath':
         s.clean=100;s.joy=clamp(s.joy+8);bonus=first?1:0;words='泡泡飞到鼻子上啦！';break;
       case 'heal':
@@ -6005,7 +6139,7 @@ const StarHopLife = (()=>{
     if(evolved && action!=='catch')return evolved;
     return words+(bonus?'  亲密 +'+bonus:'');
   }
-  return {act,advance,restore,mood,forms,wish,cleanName};
+  return {act,advance,restore,mood,forms,coats,wish,cleanName};
 })();
 
 // A short, self-contained outing. The pet store decides what a round earns.
@@ -6023,8 +6157,8 @@ const StarHopCatch=(()=>{
   const basket=`<svg viewBox="0 0 120 90" aria-hidden="true">
     <ellipse cx="60" cy="81" rx="47" ry="6" fill="#773f7826"/>
     <g stroke="#663948" stroke-width="3">
-      <path d="M25 31Q1-5 22 4Q32 10 37 28M83 28Q88 10 98 4Q119-5 95 31" fill="#fff4f8"/>
-      <path d="M29 28Q19 12 21 12M91 28Q101 12 99 12" stroke="#ffb5b4" stroke-width="5"/>
+      <path d="M10 31L17 6Q18 3 21 5L45 24M75 24L99 5Q102 3 103 6L110 31" fill="#fff4f8"/>
+      <path d="M18 24L21 14 32 22M102 24L99 14 88 22" stroke="#ffb5b4" stroke-width="5"/>
       <path d="M10 32L20 69Q22 81 60 81T100 69L110 32Z" fill="#e6896c"/>
       <path d="M15 38L22 62Q25 74 60 74T98 62L105 38" fill="#ffbd81" stroke="none"/>
       <path d="M18 54Q60 65 102 54M21 66Q60 77 99 66M32 44L38 76M48 47L50 78M72 47L70 78M88 44L82 76" stroke="#e08661" stroke-width="2.5"/>
@@ -6207,6 +6341,571 @@ const StarHopCatch=(()=>{
   return {mount};
 })();
 
+// Keep the floor in perspective across phone orientations. The window, plant
+// and scratching post have separate viewBoxes so their proportions stay fixed.
+const StarHopCatRoom=(()=>{
+  'use strict';
+  const glint='M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7';
+  const star='M-2-8Q0-12 2-8L4-4 9-3Q12-2 9 1L6 4 7 9Q7 12 4 10L0 8-4 10Q-7 12-7 9L-6 4-9 1Q-12-2-9-3L-4-4Z';
+  const at=(x,y,scale,body)=>`<g transform="translate(${x} ${y}) scale(${scale})">${body}</g>`;
+  const floor=`<svg class="cat-parquet" viewBox="0 0 400 100" preserveAspectRatio="none">
+    <rect width="400" height="100" fill="var(--cr-board)"/>
+    <path fill="var(--cr-trim)" d="M0 0h400v16H0z"/>
+    <path fill="var(--cr-light)" d="M0 0h400v4H0zM0 20h400v2H0z"/>
+    <path fill="var(--cr-wood)" d="M0 15h400v5H0zM0 45h400v55H0z"/>
+    <path fill="var(--cr-board)" d="M128 45h103l3 34H94Z M292 79h108v21h-83Z M0 79h51l-18 21H0Z"/>
+    <path stroke="var(--cr-line)" stroke-width="1.6" d="M0 45h400M0 79h400M73 20 30 45M139 20l-19 25M266 20l23 25M333 20l43 25M91 45 43 79M318 45l45 34M251 79l12 21M156 79l-11 21"/>
+    <path stroke="var(--cr-light)" stroke-width="2.5" d="M18 28h19M66 40h23M0 48h400M0 82h400M6 61h27M68 94h50M338 89h41M382 69h14"/>
+    <path fill="var(--cr-ray)" d="M-10 20h86l87 80H44Z M87 20h28l91 80h-30Z"/>
+  </svg>`;
+  const windowArt=`<svg class="cat-window" viewBox="0 0 151 152" preserveAspectRatio="xMinYMax meet">
+    <defs>
+      <clipPath id="sh-cr-glass"><path d="M-5 11H65Q131 11 131 77V131H-5Z"/></clipPath>
+      <linearGradient id="sh-cr-sky" x2="0" y2="1"><stop stop-color="var(--cr-sky)"/><stop offset="1" stop-color="var(--cr-sky-low)"/></linearGradient>
+    </defs>
+    <path d="M-5 6H65Q145 6 145 83V150H-5Z" fill="#6a3237" opacity=".12"/>
+    <path d="M-5 3H65Q141 3 141 79V136H-5Z" stroke="var(--cr-frame)" fill="var(--cr-light)" stroke-width="3"/>
+    <g clip-path="url(#sh-cr-glass)">
+      <rect width="140" height="138" fill="url(#sh-cr-sky)"/>
+      <g class="cat-am">
+        <circle cx="46" cy="46" r="25" fill="#fffaaf" opacity=".45"/>
+        <circle cx="46" cy="46" r="16" fill="#fff7b1" stroke="#fffcde" stroke-width="2"/>
+        <path fill="#fffffa" d="M61 59q1-11 11-11c4-15 26-13 26 1q14-1 15 10Z M0 76q4-15 16-14q10-15 23 3q11-1 13 11Z"/>
+        <path d="M-4 106Q24 81 54 89Q101 64 140 94V135H-4" fill="#8fc7ca"/>
+      </g>
+      <g class="cat-pm">
+        <circle cx="47" cy="46" r="28" fill="#f5db8e" opacity=".13"/>
+        <path d="M51 27C22 27 23 69 51 65Q63 62 66 51Q43 57 51 27Z" fill="#ffeda2"/>
+        <g fill="#fff8ce">
+          ${[[28,29,.54],[67,26,.9],[100,49,.7],[117,68,.46],[28,66,.48],[86,63,.34],[88,35,.35],[58,39,.46]].map(([x,y,s])=>at(x,y,s,'<path d="'+glint+'"/>')).join('')}
+        </g>
+        <path d="M0 98H22V73H36V91H64V99H90V82H118V62H130V115H0" fill="#565995"/>
+        <path d="M26 79h5M26 86h5M105 88h5" stroke="#ffeda2" stroke-width="3"/>
+      </g>
+      <path fill="var(--cr-house)" d="M26 102H92V138H26Z"/>
+      <path fill="var(--cr-roof)" d="M14 106 57 80 99 106Z M73 91V79H84V99Z"/>
+      <path stroke="var(--cr-glow)" stroke-width="5" d="M46 111v6m9-6v6m9-6v6"/>
+      <path fill="var(--cr-tree)" d="M0 122V88Q18 83 24 101Q49 95 55 118L72 119Q72 104 86 104C90 77 123 81 130 98L138 96V142H0Z"/>
+      <path fill="#fff" opacity=".16" d="M11 28 27 12h11L-4 71V52Z M79 131l53-79v22l-39 57Z"/>
+      <path stroke="var(--cr-frame)" stroke-width="8" d="M78 8v128M-4 73h143"/>
+      <path stroke="var(--cr-light)" stroke-width="5" d="M77 8v128M-4 72h143"/>
+    </g>
+    <rect x="-6" y="131" width="154" height="12" rx="5" fill="var(--cr-trim)" stroke="var(--cr-frame)" stroke-width="2"/>
+    <rect x="-5" y="130" width="153" height="6" rx="3" fill="var(--cr-light)"/>
+    <path d="M-4 0h46Q40 42 14 82L28 136Q22 144 11 139Q5 145-4 141Z" fill="var(--cr-fabric)" stroke="var(--cr-seam)" stroke-width="2"/>
+    <path stroke="var(--cr-trim)" stroke-width="4" d="M24 4Q24 44 7 77M5 96 11 131" opacity=".55"/>
+    <path d="M-3 81h21v9H-3" fill="#ffd087" stroke="#b37759" stroke-width="1.7"/>
+  </svg>`;
+  const pot=`<svg class="cat-pot" viewBox="0 0 91 103" preserveAspectRatio="xMinYMax meet">
+    <ellipse cx="37" cy="94" rx="40" ry="7" fill="#683846" opacity=".21"/>
+    <g stroke="#4f8970" stroke-width="2.4">
+      <path d="M39 64Q20 32 13 26M39 63Q44 28 42 12M42 59Q57 40 69 39"/>
+      <path d="M39 46Q24 36 33 12Q41-3 49 12Q57 33 39 46" fill="#97c886"/>
+      <path d="M34 47Q6 47 5 24Q26 18 34 47Z" fill="#70b695"/>
+      <path d="M44 53Q52 20 77 27Q78 48 44 53Z" fill="#7abb88"/>
+      <path d="M25 47Q5 39 2 57Q16 67 34 56Z M39 57Q49 44 66 53Q65 67 39 57Z" fill="#9bd086"/>
+    </g>
+    <path d="M12 30 30 43M42 17l-2 21M67 32 51 46" stroke="#d7e9a2" stroke-width="2.7"/>
+    <path d="M14 63h48L57 89C54 98 22 98 19 89Z" fill="#e48e70" stroke="#a4644e" stroke-width="2"/>
+    <path d="M18 70H52L48 89H25Z" fill="#ffae82"/>
+    <rect x="11" y="58" width="54" height="10" rx="4" fill="#ffcb99" stroke="#a4644e" stroke-width="2"/>
+    <path d="M37 88C20 77 34 69 37 77C43 68 54 79 37 88Z" fill="#ffedc5"/>
+  </svg>`;
+  const tower=`<svg class="cat-post" viewBox="0 0 112 144" preserveAspectRatio="xMaxYMax meet">
+    <ellipse fill="#6c364d" opacity=".22" cx="72" cy="132" rx="53" ry="8"/>
+    <g stroke="#ac7557" stroke-width="2.1">
+      <rect x="17" y="110" width="94" height="21" rx="9" fill="#bd896d"/>
+      <rect x="17" y="106" width="94" height="18" rx="8" fill="#f2c58d"/>
+      <path fill="#ffd3a2" d="M55 27H82V109Q70 115 55 109Z"/>
+      <path stroke="#d49266" d="${Array.from({length:12},(_,i)=>'M56 '+(32+i*6)+'l25 4').join('')}"/>
+      <path d="M75 34v72" opacity=".15" stroke-width="9"/>
+      <rect x="19" y="10" width="91" height="20" rx="7" fill="#ffca93"/>
+      <rect x="19" y="4" width="91" height="19" rx="9" fill="#9edbcc" stroke="#667f72"/>
+      <path stroke="#f6ffe2" stroke-width="3" stroke-dasharray="4 5" d="M27 14h76"/>
+    </g>
+    <g class="cat-dangle">
+      <path d="M26 30V74" stroke="#915b58" stroke-width="2"/>
+      ${at(26,79,1.29,'<path d="'+star+'" fill="#ffd464" stroke="#ac6345" stroke-width="1.8"/><path d="M-6-1l3-1 2-4" stroke="#fff5ae" stroke-width="2.2"/>')}
+    </g>
+  </svg>`;
+  const pillow=`<svg class="cat-pillow" viewBox="0 0 400 66" preserveAspectRatio="none">
+    <ellipse cx="200" cy="41" rx="145" ry="23" fill="#612637" opacity=".19"/>
+    <path d="M59 30C59 0 341 0 341 30V40C341 70 59 70 59 40Z" fill="var(--cr-pad-edge)" stroke="var(--cr-pad-stitch)" stroke-width="2"/>
+    <ellipse cx="200" cy="29" rx="141" ry="25" fill="var(--cr-pad)" stroke="var(--cr-pad-stitch)" stroke-width="2"/>
+    <ellipse cx="200" cy="29" rx="129" ry="20" stroke="#fff4da" stroke-width="2.6" opacity=".9" stroke-dasharray="5 6"/>
+    <ellipse cx="200" cy="32" rx="108" ry="15" fill="var(--cr-pad-edge)" opacity=".27"/>
+    <path d="M86 53l-4-6M109 57l-3-6M291 57l3-6M314 53l4-6" stroke="var(--cr-pad-stitch)" stroke-width="2"/>
+  </svg>`;
+  const lights=`<svg class="cat-lights" viewBox="0 0 144 62" preserveAspectRatio="xMaxYMin meet">
+    <path stroke="var(--cr-line)" stroke-width="2" d="M0-3Q69 63 150 6"/>
+    ${[[27,16],[53,25],[81,28],[108,26],[133,17]].map(([x,y],i)=>at(x,y,1,`<path d="M0 0v7" stroke="var(--cr-line)" stroke-width="2"/>
+      <circle class="cat-pm" cx="0" cy="11" r="${i%2?10:15}" fill="#ffd06a" opacity=".16"/>
+      ${i%2?'<circle cx="0" cy="10" r="4" fill="#fff4d5"/>':at(0,13,.75,'<path d="'+star+'" fill="var(--cr-bulb)" stroke="#dc9955" stroke-width="1.5"/>')}`)).join('')}
+  </svg>`;
+  const scene='<div class="cat-room" aria-hidden="true">'+floor+windowArt+lights+pot+tower+pillow+'</div>';
+  // A tiny pair of mittens hold on to the flap during the kitten's first peek.
+  const eye=`<ellipse rx="8.1" ry="10.2" fill="#422a2c"/><ellipse cy="5" rx="5.3" ry="3.4" fill="#965346"/><circle cx="-2.5" cy="-3" r="3.2" fill="white"/><circle cx="3" cy="3" r="1.5" fill="white"/>`;
+  const paw=`<path d="M-14 5C-17-13 13-16 15 0C22 23-15 25-14 5Z" fill="var(--box-chin,#fffaf2)" stroke="#633b39" stroke-width="3"/><path d="M-4 15v-5M5 15v-5" stroke="#b07866" stroke-width="2.2"/>`;
+  const welcome=`<svg class="cat-welcome" aria-hidden="true" viewBox="0 0 216 176">
+    <ellipse cx="108" cy="158" rx="76" ry="10" fill="#683344" opacity=".25"/>
+    <path d="M38 90 28 68H188L178 90Z" fill="#ab634a" stroke="#733d32" stroke-width="3"/>
+    <g class="cat-peek">
+      <path d="M53 109Q34 90 49 58L49 19Q51 9 62 14L88 31Q108 27 128 31L154 14Q165 9 167 19L167 58Q182 90 163 109Z"
+        fill="var(--box-fur,#ffb761)" stroke="#633b39" stroke-width="3.5"/>
+      <path d="M58 46V24L78 37Z M158 46V24L138 37Z" fill="#ff9b9b" stroke="#b66550" stroke-width="2.4"/>
+      <path d="M88 37l5 10M108 36v11M128 37l-5 10" stroke="var(--box-stripe,#df763f)" stroke-width="6"/>
+      <path d="M65 97Q59 83 80 81Q101 81 103 64Q108 56 113 64Q115 81 136 81Q157 83 151 97Z" fill="var(--box-chin,#fffaf2)"/>
+      ${at(84,66,1,eye)+at(132,66,1,eye)}
+      <path d="M103 77Q108 74 113 77L108 82Z" fill="#d36472" stroke="#723d39" stroke-width="1.7"/>
+      <path d="M100 83Q104 88 108 82Q112 88 116 83M36 70l20 4M37 85l18-4M180 70l-20 4M179 85l-18-4" stroke="#633b39" stroke-width="2.4"/>
+      <path d="M65 79h7M144 79h7" stroke="#fd9386" stroke-width="7"/>
+    </g>
+    <path d="M38 89H178L175 152Q175 159 166 159H50Q41 159 41 152Z" fill="#eda461" stroke="#733d32" stroke-width="3.5"/>
+    <path d="M41 109H175V116H41Z" fill="#d38252"/>
+    <path d="M97 114H119V158H97Z" fill="#ffd889"/>
+    <path d="M38 89H178L193 111H23Z" fill="#ffd18b" stroke="#733d32" stroke-width="3.3"/>
+    <path d="M97 91h22v18H97Z" fill="#ffedbc"/>
+    ${at(69,87,1,paw)+at(147,87,1,paw)}
+    <g transform="translate(108 134) rotate(-7)">
+      <rect x="-25" y="-15" width="50" height="30" rx="5" fill="#fff6d9" stroke="#a56243" stroke-width="2"/>
+      <path d="M-24-13 0 3 24-13" stroke="#dd9b68" stroke-width="2.5"/>
+      <path d="M0 9C-17-2-8-11 0-5C8-11 17-2 0 9Z" fill="#ff8895" stroke="#a74255" stroke-width="1.8"/>
+    </g>
+    <path fill="#ffe582" stroke="#c37634" stroke-width="1.7" d="M24 23Q26 36 35 37Q26 39 24 52Q22 39 13 37Q22 36 24 23Z M189 36Q190 47 198 48Q190 49 189 60Q188 49 180 48Q188 47 189 36Z"/>
+  </svg>`;
+  return {scene,welcome};
+})();
+
+// A tiny field cat. All coordinates are local to the caller's transform.
+// The scene supplies direction, stride phase and interaction timing.
+const StarHopRunner=(()=>{
+  'use strict';
+  const tau=Math.PI*2, {sin,cos,abs,max,min}=Math;
+  const coats={
+    ginger:{light:'#ffdd92',fur:'#ffa749',shade:'#d86434',mark:'#d8662f',rim:'#693b30',eye:'#548977'},
+    calico:{light:'#fffaf0',fur:'#fff4e8',shade:'#ddbaa7',mark:'#52444a',rim:'#5d3830',eye:'#66805a'},
+    smoke:{light:'#f6fafb',fur:'#c4ceda',shade:'#8590a7',mark:'#717788',rim:'#43404e',eye:'#4b8799'},
+    tux:{light:'#757589',fur:'#413f50',shade:'#232130',mark:'#242538',rim:'#302938',eye:'#e8a943'}
+  };
+  const cream='#fffaf2',pink='#ff929d',ink='#452933',dark='#2a1c29';
+  const cache=new Map();
+  function shape(d){
+    if(typeof d!=='string')return d;
+    let path=cache.get(d);
+    if(!path){path=new Path2D(d);cache.set(d,path);}
+    return path;
+  }
+  function paint(ctx,{coat='ginger',pose='sit',angle=0,phase=0,time=0,hit=0}={}){
+    const c=coats[coat]||coats.ginger, calico=coat==='calico',tux=coat==='tux';
+    const sleeping=pose==='sleep',down=sleeping||pose==='loaf',sit=pose==='sit';
+    const run=pose==='run',push=pose==='push',moving=run||push||pose==='walk';
+    const tap=pose==='swat', reach=tap?sin(Math.PI*Math.pow(max(0,min(1,hit)),.82)):0;
+    const side=cos(angle)<0?-1:1,dir=abs(cos(angle)),depth=sin(angle);
+    const stride=moving?phase:0,breath=sin(time*(sleeping?2:3.7)),bob=moving?-abs(sin(stride))*(run?4:1.8):breath*.75;
+    const profile=dir*(sit?.28:down?.5:1),away=(moving||tap)&&depth<0?min(1,max(0,(-depth-.36)/.58)):0;
+    const bodyX=down?-6:sit?-3:(-6+reach*7)*profile;
+    const headX=(down?13:sit?10:23)*profile+reach*dir*4;
+    const headY=max(-16,(down?10:sit?-12:-8+depth*7)+bob-reach*(4+max(0,depth)*5));
+    const place=(x,y,a=0,sx=1,sy=1)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sx,sy);};
+    const end=()=>ctx.restore();
+    function draw(path,color,outline=null,width=2){
+      const q=shape(path);
+      if(color){ctx.fillStyle=color;ctx.fill(q);}
+      if(outline){ctx.strokeStyle=outline;ctx.lineWidth=width;ctx.stroke(q);}
+    }
+    function oval(x,y,rx,ry,color,outline=null,width=2){
+      ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,tau);
+      ctx.fillStyle=color;ctx.fill();
+      if(outline){ctx.strokeStyle=outline;ctx.lineWidth=width;ctx.stroke();}
+    }
+    function tone(x,y,r,light,mid,shadow){
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,light);g.addColorStop(.63,mid);g.addColorStop(1,shadow);return g;
+    }
+    function clip(path){ctx.save();ctx.clip(shape(path));}
+    const fur=(x,y,r)=>tone(x,y,r,c.light,c.fur,c.shade);
+    const bib=(x,y,r)=>tone(x,y,r,'#fffefa',cream,'#ecccbf');
+
+    // Sweep a thick, tapered tail around a cubic centreline. Its bands remain
+    // attached to the curve when the tip flicks or curls over the feet.
+    function tail(curled){
+      const twitch=sin(time*(moving?6:2.4)+stride*.4),tip=sin(time*4.3+.8);
+      const hip=bodyX-15*profile,lift=10+bob;
+      // Foreshorten the tail as the cat turns into or out of the screen.
+      const sweep=dir*(2-dir);
+      const u=curled?[-23,15,-61,39,15,40,19+twitch*3,28+tip*2]:
+        sit?[-15,22,-52,37,-59,-5,-38+4*twitch,-11+6*tip]:
+        [hip,lift,hip-23*sweep,14+bob,(-36+8*twitch)*sweep,-34+bob*1.8,(-50+5*tip)*sweep,-18+7*twitch+bob];
+      const q=new Path2D();
+      q.moveTo(u[0],u[1]);q.bezierCurveTo(...u.slice(2));
+      const bands=new Path2D();bands.moveTo(u[0],u[1]);
+      let previous=[u[0],u[1]];
+      for(let i=1;i<=22;i++){
+        const v=i/22,a=1-v;
+        const xy=[0,1].map(k=>a*a*a*u[k]+3*a*a*v*u[k+2]+3*a*v*v*u[k+4]+v*v*v*u[k+6]);
+        if((i>5&&i%5===0)||i===16){
+          bands.moveTo(...previous);bands.lineTo(...xy);
+        }
+        previous=xy;
+      }
+      draw(q,null,c.rim,curled?15:14);
+      draw(q,null,calico?'#f79650':c.fur,curled?11:10);
+      if(!tux)draw(bands,null,c.mark,curled?10:9);
+      oval(u[6],u[7],4.9,4.9,cream);
+      ctx.save();ctx.translate(0,-2.5);draw(q,null,'#ffffff42',2.3);end();
+    }
+    // Stride offsets use a lateral walk and paired bounds at running speed.
+    // A paw only rises on its forward swing, with a level planted return.
+    function leg(front,near){
+      const lane=near?1:-1,axle=front?1:-1;
+      const turn=abs(depth),lateral=turn*lane*12,root=bodyX+axle*profile*14+lateral;
+      const base=11+bob+axle*depth*5+lane*dir*3;
+      const shift=run?(front?0:Math.PI)+(near?0:.87):(front?Math.PI*.5:0)+(near?0:Math.PI);
+      const t=stride+shift,swing=moving?max(0,sin(t)):0;
+      const step=moving?-cos(t)*(run?13:7):0;
+      let x=root+dir*(step+axle*2),y=30-swing*(run?9:6)-5+axle*depth*5+lane*dir*3+step*depth*.28;
+      if(front&&near&&(tap||push)){
+        const stretch=push?.82+.14*sin(t):reach;
+        x+=stretch*((tap?27:34)*dir+10-step*dir);y+=stretch*(depth*23-19);
+      }
+      const shaft=new Path2D();
+      shaft.moveTo(root,base);shaft.quadraticCurveTo((root+x)*.5-axle*3,base+5,x,y);
+      draw(shaft,null,c.rim,15);
+      draw(shaft,null,near?c.fur:c.shade,11);
+      oval(x+1,y+1,7.6,5.8,near?bib(x-1,y-1,8):'#e2c2b5',c.rim,1.9);
+      if(near){
+        place(x+1,y+1,0,1,1);
+        draw('M-1 4v-2M3 4V2',null,'#b6857f',1.2);
+        if(front&&tap&&reach>.54){
+          oval(0,1,3,2,pink);for(const u of [-3,0,3])oval(u,-2,1.05,1.2,pink);
+          const flash=sin(Math.PI*(reach-.54)/.92);
+          ctx.globalAlpha*=flash;
+          draw('M5-10L7-14M-1-10L-3-15',null,'#ffbf4c',2.7);
+        }
+        end();
+      }
+    }
+    function body(){
+      const path='M-30 1C-31-14-21-22-5-21C12-23 30-17 30-2C33 14 22 21 4 21C-18 24-30 16-30 1Z';
+      place(bodyX,(down?18:sit?11:7)+bob,down?-.06:profile*depth*.25,
+        down?1.18:sit?.89:.82+profile*.25,down?.74:sit?1.08:.87);
+      draw(path,fur(-9,-16,40),c.rim,2.3);
+      clip(path);
+      if(calico){
+        draw('M-34-20H-2Q2 1-22 8L-33 4','#fba14b');
+        draw('M8-24H35V3C26 10 1-4 8-24','#52444a');
+      }else if(!tux){
+        draw('M-24-23Q-25-12-16-6Q-17-14-14-23M-10-25Q-10-11-3-8L-1-25M3-25Q7-12 13-10L11-27',c.mark);
+      }
+      if(away<.58)oval(15*profile,10,19,14,bib(9,5,23));
+      draw('M-29 1Q-22 17 2 17Q25 17 31 1L29 25H-31Z','#7a37331a');
+      end();end();
+    }
+    function eye(x,y,k,lid){
+      place(x,y,0,k,1);
+      if(lid){
+        draw('M-5-1Q0 4 5-1',null,ink,2.3);end();return;
+      }
+      oval(0,0,6.4,7.5,'#fff8ed',ink,1.5);
+      const u=profile*.93,v=depth*.78;
+      oval(u,v,5.55,6.6,c.eye);
+      oval(u,v-1,4.65,5.6,dark);
+      oval(u-1.8,v-3.5,2.1,2.1,'white');
+      oval(u+2.2,v+1.9,.92,.92,'#fffaf9');
+      end();
+    }
+    function star(){
+      place(-22,-17,-.32,.94,.94);
+      draw('M-1-5Q0-7 1-5L2.4-2.1 5-1.6Q7-1 5 .8L3 2.4 3.2 5.2Q3.2 6.6 1.5 5.7L0 4.7-3 6Q-4 6-3.7 4L-3.3 2-5.6 0Q-7-1.6-5-2L-2.6-2.2Z','#ffe15b','#94503c',1.4);
+      oval(-1.6,-1,1.2,1.2,'#fff7cc');end();
+    }
+    function head(){
+      const turn=profile*(1+away*.37);
+      const pan=turn*9.8,tilt=moving?sin(stride)*.035:sin(time*1.8)*.036;
+      const outline='M-27-6C-28-12-29-25-26-31Q-24-36-10-20C-5-22 5-22 11-20Q23-35 26-31C29-26 27-13 27-7C39 8 28 24 2 24C-27 25-38 11-27-6Z';
+      place(headX,headY,down?-.16:tilt+depth*profile*.16-(tap?reach*.14:0),1-.06*profile,down?.91:1);
+      draw(outline,fur(-10,-18,45),c.rim,2.3);
+      clip(outline);
+      if(calico){
+        draw('M-33-33H-6Q-7-16-11 0T-32 9Z','#504655');
+        draw('M-6-33H33V13C19 18 1-1-6-33Z','#f99e47');
+      }
+      if(away<.91){
+        for(const s of [-1,1]){
+          place(0,0,0,s,1);
+          draw('M16-18Q22-26 24-26Q26-21 24-12Z','#ffafb0','#ad5e68',1.4);
+          draw('M18-15L22-17 22-13',cream);
+          end();
+        }
+      }
+      if(!tux&&!calico){
+        draw('M-10-23L-5-22Q-4-13-7-11Q-10-14-10-23M-3-23L3-23Q3-12 0-9Q-3-11-3-23M6-22L11-21Q10-12 7-11Q5-13 6-22',c.mark);
+        for(const s of [-1,1]){
+          place(0,0,0,s,1);
+          draw('M22 3Q29 0 34-1V5Q27 6 22 3M24 9L34 7 33 12Q27 12 24 9',c.mark);end();
+        }
+      }
+      draw('M-32 4C-24 26 23 26 33 4L33 27H-33Z','#8c423126');
+      if(away<.92){
+        const scale=1-away*.53;
+        place(pan+away*13,depth*2,0,scale,1);
+        draw('M-32 19Q-29 8-16 8C-6 8-5-4 0-8C5-4 6 8 16 8Q29 8 32 19V25H-32Z',bib(-3,3,24));
+        const lid=sleeping||sin(time*2.35)>.993;
+        for(const s of [-1,1]){
+          const ex=s*(12.1-turn*1.5),ek=s===1?1-turn*.29:1;
+          if(s>0&&away>.52)continue;
+          oval(ex*1.36,9.6,5.1,2.75,'#ff9595a3');
+          eye(ex,1.5,ek,lid);
+        }
+        draw('M-4.6 12Q-1.5 14 0 10Q1.5 14 4.6 12',null,ink,1.55);
+        draw('M-3 7Q0 5.7 3 7Q1 12 0 10Q-1 12-3 7Z',pink,'#88464c',1.2);
+        end();
+      }
+      end();
+      draw(outline,null,c.rim,2.2);
+      if(away<.75){
+        draw('M-20 9L-35 7M-20 13L-34 16',null,c.rim,1.55);
+        if(away<.36)draw('M22 9L34 7M22 13L33 16',null,c.rim,1.55);
+      }
+      star();end();
+    }
+    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.scale(side,1);
+    oval(0,34,down?42:31+10*profile,6,'#56344726');
+    oval(0,33,down?31:21+10*profile,3.7,'#52253823');
+    if(!down)tail(false);
+    if(moving||tap){leg(false,false);leg(true,false);}
+    if(away>.66)head();
+    body();
+    if(moving||tap){leg(false,true);leg(true,true);}
+    else{
+      for(const s of [-1,1]){
+        place(s*(down?12:15)+headX*.5,down?30:29);
+        if(sit)draw('M-6-15L-7 0Q1 5 7 1L6-15',bib(-2,-11,14),c.rim,1.9);
+        oval(0,1,8,5.9,bib(-1,-2,9),c.rim,1.9);
+        draw('M-2 6V4M2 6V4',null,'#bd8577',1.25);end();
+      }
+    }
+    if(away<=.66)head();
+    if(down)tail(true);
+    if(sleeping){
+      place(40,-15+sin(time*2)*2,.19);
+      draw('M-6-5H5L-5 5H6M8-10H14L8-4H14',null,'#fff9e6',5);
+      draw('M-6-5H5L-5 5H6M8-10H14L8-4H14',null,'#8862ab',2.4);
+      end();
+    }
+    ctx.restore();
+  }
+  return {paint};
+})();
+
+// The play mat and optional in-game follower share one motion model.
+// Pointer coordinates are ephemeral. Only the on/off preference is saved.
+const StarHopChase=(()=>{
+  'use strict';
+  const full=()=>document.body.dataset.motion!=='lite';
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function yarn(ctx,x,y,r,turn,fade){
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha*=fade;
+    ctx.fillStyle='#75432136';ctx.beginPath();ctx.ellipse(1,r*.9,r*.93,r*.24,0,0,7);ctx.fill();
+    ctx.rotate(turn);ctx.lineWidth=1.8;ctx.strokeStyle='#8a4634';
+    const g=ctx.createRadialGradient(-r*.42,-r*.42,0,0,0,r);
+    g.addColorStop(0,'#fff6a0');g.addColorStop(.65,'#ffbd4e');g.addColorStop(1,'#e68536');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();ctx.clip();
+    ctx.scale(r,r);ctx.lineWidth=.1;ctx.strokeStyle='#af571f9e';
+    for(let j=0;j<2;j++){
+      ctx.rotate(j?1.65:-.5);
+      for(let i=-1;i<=1.3;i+=.29){
+        ctx.beginPath();ctx.moveTo(-1.1,i);ctx.quadraticCurveTo(0,i-.67,1.1,i+.15);ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function engine(canvas,coat,onPlay,overlay=false){
+    const ctx=canvas.getContext('2d'),surface=overlay?window:canvas;
+    let w,h,scale,x,y,goalX,goalY,angle=0,phase=0,vel=0,when=0,frame=0,timeout=0;
+    let tx,ty,down=null,drag=false,ball=0,spin=0,roll=0,last=0,swat=0,queued=false,paused=false;
+    let prevX=0,prevY=0,active=false,side=1;
+    function size(){
+      w=canvas.clientWidth;h=canvas.clientHeight;
+      const dpr=Math.min(window.devicePixelRatio||1,overlay?1.4:2);
+      if(!w || !h)return;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      scale=overlay?.45:Math.min(1.36,w/270,h/190);
+      x=w*.5;y=h*(overlay?.5:.55);tx=x+50*scale;ty=y+10*scale;
+      goalX=x;goalY=y;
+    }
+    function stop(){
+      clearTimeout(timeout);cancelAnimationFrame(frame);frame=0;last=0;
+    }
+    function wake(){
+      if(document.hidden||paused)return;
+      clearTimeout(timeout);
+      if(!frame)frame=requestAnimationFrame(tick);
+    }
+    function reset(){
+      stop();down=null;drag=queued=false;swat=ball=0;vel=0;
+      if(overlay){canvas.hidden=true;active=false;}
+    }
+    function block(){
+      return overlay && (document.querySelector('dialog[open]') ||
+        document.documentElement.classList.contains('cinema-lock') || document.querySelector('#more-options[open]'));
+    }
+    function aim(cx,cy,hit){
+      if(!active){
+        active=true;canvas.hidden=false;size();
+        x=clamp(cx-60,65,w-65);y=clamp(cy+32,30,h-30);
+      }
+      tx=clamp(cx,3,w-3);ty=clamp(cy,3,h-3);
+      // Target the front paws. Keep the cat inside the room even at the edges.
+      const pad=scale*56;
+      const reach=scale*(overlay?78:52);
+      if(tx<pad+reach)side=-1;
+      else if(tx>w-pad-reach)side=1;
+      else if(Math.abs(tx-x)>scale*17)side=Math.sign(tx-x);
+      goalX=clamp(tx-side*reach,pad,w-pad);
+      goalY=clamp(ty-scale*13,scale*48,h-scale*42);
+      if(overlay && Math.abs(goalX-tx)<scale*55)goalY=clamp(ty+(ty>h/2?-40:40),26,h-26);
+      if(hit){queued=true;swat=0;onPlay?.();}
+      when=performance.now();wake();
+    }
+    function move(e){
+      if(e.isPrimary===false || e.button>0 || paused)return;
+      if(block()){reset();return;}
+      const rect=overlay?{left:0,top:0}:canvas.getBoundingClientRect();
+      const cx=e.clientX-rect.left,cy=e.clientY-rect.top;
+      if(e.type==='pointerdown'){
+        down={id:e.pointerId,cx,cy};drag=false;ball=0;
+        if(!overlay)canvas.setPointerCapture(e.pointerId);
+      }
+      if(down && e.pointerId===down.id && Math.hypot(cx-down.cx,cy-down.cy)>5){
+        drag=true;queued=false;swat=0;ball=0;
+      }
+      aim(cx,cy,e.type==='pointerdown');
+    }
+    function up(e){
+      if(!down || down.id!==e.pointerId)return;
+      if(drag && e.type==='pointerup'){ball=performance.now();roll=Math.cos(angle)*29*scale;}
+      drag=false;down=null;wake();
+    }
+    function keyboard(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();aim(tx,ty,true);return;}
+      const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+      if(step){e.preventDefault();aim(tx+step[0]*30,ty+step[1]*30,true);}
+    }
+    function tick(t){
+      frame=0;
+      if(document.hidden || block() || paused){reset();return;}
+      const dt=Math.min(.04,Math.max(.001,(t-(last||t-16))/1000));last=t;
+      const idle=t-when;
+      if(overlay && !down && idle>2250){reset();return;}
+      const dx=goalX-x,dy=goalY-y,dist=Math.hypot(dx,dy),lite=!full();
+      const walking=dist>1.2,fast=dist>90 || vel>245;
+      const dir=walking&&dist>scale*45?Math.atan2(dy,dx):Math.atan2(ty-y,tx-x);
+      const diff=Math.atan2(Math.sin(dir-angle),Math.cos(dir-angle));
+      angle+=diff*Math.min(1,dt*17);
+      vel+=(Math.min(overlay?1250:520,dist*(overlay?9:4.9)+60)-vel)*Math.min(1,dt*10);
+      const step=Math.min(dist,vel*dt);
+      if(walking){
+        x+=dx/dist*step;y+=dy/dist*step;phase+=step/(15*scale);
+        if(drag)spin+=step*Math.sign(dx||1)/(17*scale);
+      }else vel=0;
+      if(queued && (dist<18 || idle>780)){swat=t;queued=false;}
+      const hit=swat?clamp((t-swat)/430,0,1):0;
+      const pose=drag?'push':swat&&hit<1?'swat':walking?(fast?'run':'walk'):
+        idle>10200?'sleep':idle>5100?'loaf':'sit';
+      if(canvas.dataset.pose!==pose){
+        canvas.dataset.pose=pose;
+        if(!overlay){
+          const words=canvas.closest('#chase-room').querySelector('#chase-words');
+          const line={loaf:'趴一会儿，尾巴还在动呢。',sleep:'呼噜……轻点一下叫醒我。',push:'咕噜噜，毛线球滚起来了！',swat:'啪！差一点就抓到红点了。'};
+          if(line[pose] && t>=Number(words.dataset.hold||0))words.textContent=line[pose];
+        }
+      }
+      if(overlay){
+        const r=90*scale+12;
+        ctx.clearRect(prevX-r,prevY-r,r*2,r*2);
+        prevX=x;prevY=y;
+        // The dot can be several hundred pixels away from the follower.
+        if(canvas.lastDot)ctx.clearRect(canvas.lastDot.x-60,canvas.lastDot.y-44,120,88);
+        canvas.lastDot={x:tx,y:ty};
+      }else ctx.clearRect(0,0,w,h);
+      ctx.save();
+      if(overlay)ctx.globalAlpha=clamp((2250-idle)/500,0,1)*.87;
+      ctx.translate(x,y);ctx.scale(scale,scale);
+      StarHopRunner.paint(ctx,{coat:coat(),pose,angle,phase,time:lite?0:t/1000,hit});
+      ctx.restore();
+      const elapsed=(t-ball)/420;
+      if(drag || (ball && elapsed<1)){
+        const progress=drag?0:clamp(elapsed,0,1);
+        yarn(ctx,clamp(tx+roll*progress,12*scale,w-12*scale),clamp(ty,12*scale,h-12*scale),
+          17*scale,spin+progress*2,1-progress);
+      }
+      if(!drag && (walking||idle<2500)){
+        ctx.save();ctx.translate(tx,ty);
+        ctx.fillStyle='#ff273d';ctx.shadowColor='#ff1931';ctx.shadowBlur=8;
+        ctx.beginPath();ctx.arc(0,0,overlay?2.7:4.5,0,7);ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=1.25;ctx.stroke();
+        if(swat && hit<1 && !lite){
+          ctx.globalAlpha=1-hit;ctx.strokeStyle='#ec3946';ctx.beginPath();ctx.arc(0,0,6+hit*19,0,7);ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if(!drag && !walking && !queued && (!swat||hit>=1) && !(ball&&elapsed<1)){
+        if(overlay && idle>2240 && down)return;
+        if(!overlay && pose==='sleep' && lite)return;
+        timeout=setTimeout(wake,overlay?45:lite?260:pose==='sleep'?100:53);
+      }else if(drag && !walking && !full())return;
+      else wake();
+    }
+    function visible(){
+      if(overlay){reset();return;}
+      if(document.hidden)stop();else wake();
+    }
+    function resize(){
+      if(overlay){reset();return;}
+      size();wake();
+    }
+    if(!overlay){size();active=true;when=performance.now()-2800;wake();}
+    const controller=new AbortController();
+    const listen=(el,type,fn)=>el.addEventListener(type,fn,{signal:controller.signal});
+    for(const type of ['pointerdown','pointermove'])listen(surface,type,move);
+    for(const type of ['pointerup','pointercancel'])listen(window,type,up);
+    if(!overlay)listen(canvas,'keydown',keyboard);
+    listen(window,'resize',resize);listen(document,'visibilitychange',visible);
+    listen(window,'blur',()=>{down=null;drag=false;if(overlay)reset();else stop();});
+    listen(window,'focus',()=>{if(!overlay)wake();});
+    return ()=>{paused=true;reset();controller.abort();};
+  }
+  function follow(coat){
+    const pref=document.querySelector('#cat-toggle'),canvas=document.createElement('canvas');
+    canvas.id='cat-follower';canvas.hidden=true;canvas.setAttribute('aria-hidden','true');
+    document.body.append(canvas);
+    let remove=null;
+    const apply=()=>{
+      if(remove)remove();
+      remove=pref.checked?engine(canvas,coat,null,true):null;
+    };
+    try{pref.checked=localStorage.getItem('starhop.catcursor')==='1';}catch{}
+    pref.onchange=()=>{apply();try{localStorage.setItem('starhop.catcursor',pref.checked?'1':'0');}catch{}};
+    apply();
+  }
+  function mount(root,{coat,onPlay,onBack}){
+    root.innerHTML='<header><strong>逗猫时间</strong><button id="chase-back" type="button">回小屋</button></header>'+
+      '<div class="chase-mat"><canvas id="chase-pad" tabindex="0" aria-label="轻点拍爪，拖动玩毛线球，也可用方向键和空格"></canvas></div>'+
+      '<p id="chase-words" role="status">轻点试试，看看谁先抓到红点。</p><p>移动追红点 · 点击拍爪 · 拖动推毛线球</p>';
+    const field=root.querySelector('canvas'),words=root.querySelector('#chase-words');
+    let played=false;
+    const dispose=engine(field,coat,()=>{
+      if(!played){played=true;words.textContent=onPlay();words.dataset.hold=performance.now()+3000;}
+    });
+    root.querySelector('#chase-back').onclick=onBack;
+    field.focus({preventScroll:true});
+    return ()=>{dispose();root.replaceChildren();};
+  }
+  return {mount,follow};
+})();
+
 // A local companion. Treats and affection never draw on the star-candy balance.
 const StarHopPet=(()=>{
   'use strict';
@@ -6216,44 +6915,32 @@ const StarHopPet=(()=>{
   const svg=body=>'<svg viewBox="0 0 48 48" fill="none" stroke="#734533" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+body+'</svg>';
   const cookie=svg('<path fill="#e89e42" d="M20 8Q24 1 28 8L33 16L41 18Q48 19 42 27L36 32L36 41Q35 46 30 44L23 40L14 44Q9 46 10 38L11 31L4 24Q0 18 7 17L16 16Z"/><path fill="#ffdc79" d="M20 6Q24 0 28 6L33 15L41 16Q48 17 42 23L35 29L36 37Q37 44 30 40L23 37L14 41Q8 43 10 36L11 29L4 22Q0 16 7 16L16 15Z"/><path d="m20 13 3-5M10 20h5" stroke="#fff4ba" stroke-width="3"/><path fill="#f78975" d="M24 23c-6-7-12 1 0 8 12-7 6-15 0-8Z"/>');
   const pat=svg('<path fill="#fffaf0" d="M12 30c-3-6-8-9-4-12 2-2 5 0 8 4l-1-10c0-5 6-6 7-1l1 8V8c1-5 7-4 7 1v10l1-8c1-4 7-3 7 2v10l1-5c1-3 6-3 6 2 1 15-4 24-17 24-9 0-13-7-16-14Z"/><path fill="#ff8c9c" d="M28 28c-8-8-13 3 0 9 12-6 8-17 0-9Z"/><path stroke="#db657c" d="M3 12 7 14M7 6l3 4"/>');
-  const ball=svg('<circle cx="24" cy="24" r="20" fill="#ff9b94"/><path d="M9 11q17-6 20 32c8-3 11-6 14-13C35 8 21 5 17 5Z" fill="#fff6d0"/><path fill="#78c9ee" d="M5 18q6 12 22 1 6 8 4 17Q18 47 5 30Q3 24 5 18Z"/><path stroke="white" stroke-width="3.5" d="m12 15 4-3"/>');
+  const ball=svg('<circle cx="23" cy="23" r="18" fill="#ffbc52"/><path d="M6 20Q18 8 30 7M6 26Q23 11 37 12M8 32Q21 19 40 18M11 36Q25 24 41 24M18 40Q29 31 39 31" stroke="#ca7337"/><path d="M9 12Q26 14 33 36M16 8Q34 14 38 31M6 18Q19 20 28 39" stroke="#fff0b1" stroke-width="3"/><path d="M20 41Q27 34 34 40T46 38" stroke="#dc8232"/>');
   const heart=svg('<path d="M24 42 7 25C-4 11 12-1 24 12 36-1 52 11 41 25Z" fill="#ff8197" stroke="#b94869"/><path d="M11 17q1-6 6-5" stroke="#fff" stroke-width="4"/>');
-  const field='<svg class="pet-field" aria-hidden="true" viewBox="0 0 400 254" preserveAspectRatio="xMidYMax slice">'+
-    '<path fill="#fffdf6" d="M-10 130q5-25 26-22c1-30 44-34 52-4q23-5 32 26ZM290 93q8-20 23-17c4-28 46-35 58-1q27-4 36 18Z"/>'+
-    '<circle cx="334" cy="124" r="13" fill="#ffd886"/><path d="M-5 163Q65 115 220 175Q320 126 410 148V259H-5Z" fill="#b2dba8"/>'+
-    '<path d="M-5 183Q125 155 281 174T405 161V260H-5Z" fill="#d3edb1"/>'+
-    '<path d="M-5 204Q125 184 220 202T410 195V262H-5Z" fill="#eceeb4"/>'+
-    '<g fill="#fff7e9" stroke="#d9ad79" stroke-width="1.4"><path d="M0 163h85v10H0m325-6h75v10h-75"/>'+
-    [6,36,66,325,355,385].map((x,i)=>'<path d="M'+x+' '+(181+i%2*4)+'v-29l7-7 7 7v29Z"/>').join('')+'</g>'+
-    '<ellipse cx="200" cy="223" rx="124" ry="25" fill="#a4806140"/><ellipse cx="200" cy="218" rx="126" ry="25" fill="#ffc1b3" stroke="#e89984" stroke-width="2"/><ellipse cx="200" cy="218" rx="115" ry="21" fill="#ffe6cd" stroke="#fff8ed" stroke-width="3" stroke-dasharray="7 6"/>'+
-    [[33,225,1],[60,207,.66],[324,215,.83],[379,194,.9],[298,240,.5],[85,245,.45]].map(([x,y,k],i)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M0 14V0" stroke="#73aa67" stroke-width="3"/><path d="M0 11Q14-2 13 7Q6 15 0 11" fill="#7eb36b"/><path fill="'+(i%2?'#ffabaf':'#fff')+'" d="M0-5C-10-17-18 1-7 1C-17 9-2 15 0 6C6 16 17 6 8 1C17-6 4-14 0-5Z"/><circle r="4" fill="#ffbf55"/></g>').join('')+'</svg>';
+  const room=StarHopCatRoom;
   const life=StarHopLife;
-  const carrot=svg('<path fill="#9bd66d" d="M27 19C20 4 28 1 31 8l1 5C35 0 45 2 40 10l-6 7c14-7 14 4 3 5Z"/><path fill="#ff9a4e" d="M6 38Q10 23 18 15Q26 8 34 18T29 33Q1 51 6 38Z"/><path stroke="#ffda85" stroke-width="3" d="M12 31l7-11 4-3"/><path d="m16 18 5 4m3 4 5 6m-19-3 4 4"/>');
+  const fish=svg('<path fill="#87d9ef" d="M3 24Q13 5 33 17L44 10 42 24 44 37 33 31Q14 43 3 24Z"/><path d="M17 13Q23 24 17 34M24 18q7 6 0 11M31 21q4 3 0 6" stroke="#3b798c"/><circle cx="11" cy="23" r="2" fill="#59404b"/><path d="m13 18 3-1M23 31l3-1" stroke="white" stroke-width="3"/>');
   const bath=svg('<g fill="#eafcff"><circle cx="14" cy="20" r="8"/><circle cx="26" cy="16" r="10"/><circle cx="38" cy="21" r="6"/><circle cx="8" cy="7" r="3"/><circle cx="41" cy="6" r="3"/></g><path d="M12 38v5m24-5v5" stroke-width="4"/><path fill="#61c9f4" d="M6 23h36l-2 10q-1 7-9 7H17q-8 0-9-7Z"/><path d="M10 24h28M13 32h6" stroke="#fff" stroke-width="3"/><rect x="3" y="20" width="42" height="6" rx="3" fill="#beeefe"/>');
   const moon=svg('<path fill="#ffd573" d="M32 6A20 20 0 1 0 44 30Q16 33 32 6Z"/><path fill="#ff9faa" d="m36 8 3 5 5 2-5 3-3 5-2-5-5-3 5-2Z"/><path d="M10 26q2 4 5 1m5 7q3 1 4-3"/><circle fill="#ffa597" stroke="none" cx="12" cy="34" r="3"/>');
   const heal=svg('<rect x="16" y="6" width="16" height="12" rx="4" fill="#ffeae5"/><rect x="4" y="13" width="40" height="29" rx="7" fill="#ff8c94"/><path d="M21 18h6v6h6v6h-6v6h-6v-6h-6v-6h6Z" fill="#fffdf6" stroke="#ae514b" stroke-width="1.5"/><path d="M9 21q0-4 5-4" stroke="white"/>');
   const star=svg('<path fill="#ffd564" d="m22 7q2-5 5 0l4 9 11 2q5 1 1 5l-8 7 2 10q1 5-4 2l-9-5-10 5q-5 2-3-3l2-10-8-7q-4-4 2-5l10-1Z"/><path d="M18 23v3m12-3v3m-8 2q2 3 4 0" stroke-width="2.5"/><path d="M6 6v6m-3-3h6m31-4v6m-3-3h6" stroke="#cc794c"/>');
   const book=svg('<rect x="9" y="4" width="33" height="40" rx="5" fill="#ffc1bb"/><path d="M14 5v38M6 14h6M6 24h6M6 34h6" stroke-width="3"/><path fill="#fff9d7" d="M28 31c-16-10-6-18 0-12 7-6 15 3 0 12Z"/>');
-  const egg='<svg class="life-egg" viewBox="0 0 200 176" aria-hidden="true"><ellipse fill="#b3646330" cx="100" cy="154" rx="63" ry="10"/><g stroke="#804b4e" stroke-width="3.4"><path fill="#fff8f1" d="M100 15c-52 0-94 143 0 143s52-143 0-143Z"/><path fill="#ffc6bf" d="M45 104l17-12 19 14 19-14 19 14 19-14 17 12Q152 158 100 158T45 104Z"/><path fill="#ffdb5e" d="M97 45q3-7 6 0l7 13 15 2q8 0 2 6l-11 10 3 16q1 6-5 3l-14-8-14 8q-5 3-4-4l2-15-11-10q-5-6 2-6l15-2Z"/></g><path d="M61 71Q67 50 81 39M67 130q8 10 24 13" stroke="#fff" stroke-width="8"/><g fill="#ffe365" stroke="#dd8838" stroke-width="1.5"><path d="M38 32q1 11 11 12-10 2-11 13-2-11-11-13 10-2 11-12M159 55q1 13 13 15-12 1-13 15-1-14-13-15 12-2 13-15"/></g><circle cx="67" cy="115" r="6" fill="#fffde4"/><circle cx="123" cy="131" r="8" fill="#fffde4"/></svg>';
-  const stars='<svg class="night-lights" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">'+
-    '<path fill="#fff2a9" d="M356 72a21 21 0 1 0 18 31q-28 2-18-31Z"/>'+
-    [[20,77,5],[47,116,3],[72,58,4],[339,133,4],[313,79,2],[382,55,4],[269,47,2],[113,105,3],[311,106,5],[12,141,3],[96,41,2],[165,47,2],[286,61,2],[52,89,2]].map(([x,y,r])=>
-      '<path fill="#fff6c6" transform="translate('+x+' '+y+') scale('+r+')" d="M0-1.5Q.1-.1 1.2 0 .1.1 0 1.5-.1.1-1.2 0-.1-.1 0-1.5"/>').join('')+'</svg>';
-  const actions=[['meal',carrot,'喂萝卜'],['feed',cookie,'喂星饼'],['pet',pat,'摸摸'],['play',ball,'玩球'],['bath',bath,'洗澡'],['sleep',moon,'哄睡'],['heal',heal,'护理'],['catch',star,'接星星']];
+  const furButton='<button type="button" id="pet-coat" aria-label="换毛色"><span class="coat-swatch"></span>换毛色</button>';
+  const actions=[['meal',fish,'喂小鱼'],['feed',cookie,'喂星饼'],['pet',pat,'摸摸'],['play',ball,'逗猫'],['bath',bath,'洗澡'],['sleep',moon,'哄睡'],['heal',heal,'护理'],['catch',star,'接星星']];
   const stats=[['food','饱腹'],['joy','心情'],['clean','清洁'],['energy','体力']];
-  const speak={egg:'蛋壳里传来轻轻的敲门声……',sleep:'呼噜呼噜……',sick:'阿嚏！能帮我做个护理吗？',hungry:'小肚子咕噜叫，想吃胡萝卜。',lonely:'好想你，陪我玩会儿球吧！',messy:'爪爪脏了，想洗泡泡澡。',tired:'眼皮好重呀，哄我睡一会儿吧。',happy:'今天的快乐，分一半给你！',normal:'你来啦！摸摸我的耳朵吧～'};
+  const speak={egg:'喵？有人来接我了吗？',sleep:'呼噜呼噜……',sick:'阿嚏！能帮我做个护理吗？',hungry:'小肚子咕噜叫，想吃小鱼。',lonely:'好想你，陪我玩毛线球吧！',messy:'爪爪脏了，想洗泡泡澡。',tired:'眼皮好重呀，哄我睡一会儿吧。',happy:'今天的快乐，分一半给你！',normal:'你来啦！摸摸我的耳朵吧～'};
   const need={sick:'heal',hungry:'meal',lonely:'play',messy:'bath',tired:'sleep'};
-  function create(touch,onOpen){
+  function create(touch,onOpen,purr){
     const $=selector=>document.querySelector(selector);
     const house=$('#pet-house'),loot=$('#pet-loot'),openBtn=$('#pet-open'),mini=$('#pet-mini');
     let storage=true,played=false,settled=false,lastArt='',dispose=null,state,hold=0,beat=0;
-    house.innerHTML='<div class="pet-sky">'+field+stars+
+    house.innerHTML='<div class="pet-sky">'+room.scene+
       '<div class="pet-header"><h2 id="pet-heading">宠物小屋</h2><span id="pet-count">'+cookie+'<b id="pet-cookies"></b> 星饼</span><button class="close" id="pet-close" aria-label="关闭宠物小屋" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></div>'+
       '<p id="pet-talk" role="status"></p><button id="pet-friend"></button></div>'+
-      '<section class="pet-care"><div id="pet-welcome"><h3>一颗星星蛋</h3><p>里面住着一只想和你一起长大的垂耳兔。</p><button id="pet-hatch">轻轻敲开蛋壳</button></div>'+
-      '<div id="pet-daily"><div id="pet-id"><strong id="pet-name"></strong><button id="pet-rename" aria-label="给小兔改名"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 12 9-9q2-2 4 0t0 4L8 16l-5 1ZM11 5l4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>'+
-        '<span id="pet-level"></span><button id="pet-read">'+book+'日记</button></div>'+
-      '<form id="pet-form" hidden><input id="pet-input" type="text" aria-label="小兔的新名字" autocomplete="off" maxlength="16" placeholder="最多 8 个字"><button id="pet-save" type="submit">保存</button><button id="pet-cancel" type="button">取消</button></form>'+
+      '<section class="pet-care"><div id="pet-welcome"><h3>纸箱里有只小猫</h3><p>它把小爪搭在箱边，偷偷看了你一眼。</p><button id="pet-hatch">带它回家</button></div>'+
+      '<div id="pet-daily"><div id="pet-id"><strong id="pet-name"></strong><button id="pet-rename" aria-label="给小猫改名"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 12 9-9q2-2 4 0t0 4L8 16l-5 1ZM11 5l4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>'+
+        '<span id="pet-level"></span>'+furButton+'<button id="pet-read">'+book+'日记</button></div>'+
+      '<form id="pet-form" hidden><input id="pet-input" type="text" aria-label="小猫的新名字" autocomplete="off" maxlength="16" placeholder="最多 8 个字"><button id="pet-save" type="submit">保存</button><button id="pet-cancel" type="button">取消</button></form>'+
       '<div class="pet-bond">'+heart+'亲密度 <b id="pet-bond"></b><span id="pet-next"></span></div>'+
       '<div class="pet-line"><div id="pet-progress"></div></div>'+
       '<div id="pet-stats">'+stats.map(([k,label])=>'<div data-stat="'+k+'"><span>'+label+'</span><i><u></u></i><b></b></div>').join('')+'</div>'+
@@ -6261,17 +6948,19 @@ const StarHopPet=(()=>{
       '<div class="pet-tools">'+actions.map(([key,icon,name])=>
         '<button id="pet-'+key+'" data-care="'+key+'">'+icon+'<b>'+name+'</b><small></small></button>').join('')+'</div>'+
       '<p id="pet-how">下完一局得 2 块星饼，完成心愿再得 1 块。</p></div>'+
-      '<p id="pet-alert" hidden>浏览器暂时无法保存，小兔只能在本次打开时陪你。</p></section>'+
-      '<section id="pet-arcade" hidden></section>'+
+      '<p id="pet-alert" hidden>浏览器暂时无法保存，小猫只能在本次打开时陪你。</p></section>'+
+      '<section id="pet-arcade" hidden></section><section id="chase-room" hidden></section>'+
+      '<section id="cat-coats" hidden><h2>给小猫换毛色</h2><div id="coat-list"></div><p>名字、亲密度和成长记录都会保留。</p><button id="coat-back">回小屋</button></section>'+
       '<section id="pet-journal" hidden><header>'+book+'<h2>成长日记</h2><button id="pet-back">回小屋</button></header>'+
         '<h3 id="pet-days"></h3><p id="pet-future"></p><div id="pet-looks"></div>'+
         '<p>每天首次做对应的事各攒 1 点。长大后，其他模样攒满 6 点也能换上。</p>'+
         '<h3>小屋手记</h3><ol id="pet-log"></ol>'+
-        '<details><summary>照顾小贴士</summary><p>每天第一次摸摸、玩球、洗澡、睡足 5 分钟，亲密度分别加 1、2、1、1。星饼每块加 3，胡萝卜、洗澡和护理免费。想早些起床也可以叫醒它。</p>'+
+        '<details><summary>照顾小贴士</summary><p>每天第一次摸摸、逗猫、洗澡、睡足 5 分钟，亲密度分别加 1、2、1、1。星饼每块加 3，小鱼、洗澡和护理免费。想早些起床也可以叫醒它。</p>'+
         '<p>两件心愿做完奖励 1 块星饼和 2 点亲密。接星星每天首次接满 5 颗也有同样奖励。亲自下完一局对战或闯关，输赢都有 2 块星饼。</p>'+
-        '<p>长时间不吃饭也不洗澡可能会打喷嚏，点护理就会好。离开期间亲密度不会减少，小兔会一直等你回来。</p></details></section>';
+        '<p>长时间不吃饭也不洗澡可能会打喷嚏，点护理就会好。离开期间亲密度不会减少，小猫会一直等你回来。</p></details></section>';
     const talk=$('#pet-talk'),friend=$('#pet-friend'),form=$('#pet-form'),input=$('#pet-input');
     const sky=$('#pet-house .pet-sky'),carePanel=$('#pet-house .pet-care'),arcade=$('#pet-arcade'),journal=$('#pet-journal');
+    const chase=$('#chase-room'),closet=$('#cat-coats');
     const stage=()=>thresholds.filter(n=>state.bond>=n).length;
     function sync(){
       let raw=state;
@@ -6289,20 +6978,22 @@ const StarHopPet=(()=>{
       const asleep=mood==='sleep',artId=n+':'+state.hatched;
       if(lastArt!==artId){
         mini.innerHTML=art.render(n,true);
-        friend.innerHTML=state.hatched?art.render(n):egg;lastArt=artId;
+        friend.innerHTML=state.hatched?art.render(n):room.welcome;lastArt=artId;
       }
       for(const el of [mini,friend]){
-        el.dataset.form=state.form;el.dataset.mood=mood;
+        el.dataset.form=state.form;el.dataset.mood=mood;el.dataset.coat=state.coat;
       }
       sky.dataset.night=String(asleep||hour>=19||hour<6);
       openBtn.classList.toggle('pet-call',!!need[mood]);
       openBtn.setAttribute('aria-label','宠物小屋'+(need[mood]?'，'+speak[mood]:''));
-      friend.setAttribute('aria-label',asleep?'叫醒小兔':state.hatched?'摸摸小兔':'敲开星星蛋');
+      friend.setAttribute('aria-label',asleep?'叫醒小猫':state.hatched?'摸摸小猫':'领养小猫');
       $('#pet-welcome').hidden=state.hatched;$('#pet-daily').hidden=!state.hatched;
       $('#pet-alert').hidden=storage;$('#pet-cookies').textContent=state.cookies;
       if(now>=hold)talk.textContent=speak[mood];
       if(!state.hatched)return;
       $('#pet-name').textContent=state.name;
+      $('#pet-id').classList.toggle('long-name',Array.from(state.name).length>=3);
+      $('#pet-coat').dataset.coat=state.coat;
       $('#pet-level').textContent='Lv.'+n+' · '+life.forms[state.form];
       $('#pet-bond').textContent=next?state.bond+' / '+next:state.bond;
       $('#pet-next').textContent=next?'再攒 '+(next-state.bond)+' 点得'+outfits[n]:'已经是最好的朋友啦';
@@ -6336,24 +7027,37 @@ const StarHopPet=(()=>{
       if(dispose){dispose();dispose=null;}
       sky.hidden=carePanel.hidden=!!panel;
       journal.hidden=panel!==journal;arcade.hidden=panel!==arcade;
-      house.setAttribute('aria-label',panel===journal?'成长日记':panel===arcade?'接星星':'宠物小屋');
+      chase.hidden=panel!==chase;closet.hidden=panel!==closet;
+      house.setAttribute('aria-label',panel===journal?'成长日记':panel===arcade?'接星星':panel===chase?'逗猫时间':panel===closet?'给小猫换毛色':'宠物小屋');
       house.scrollTop=0;
     }
     function goHome(){
-      const from=journal.hidden?'#pet-catch':'#pet-read';
+      const from=!closet.hidden?'#pet-coat':!chase.hidden?'#pet-play':journal.hidden?'#pet-catch':'#pet-read';
       page(null);sync();draw();
       $(from).focus({preventScroll:true});
+    }
+    function coatPage(){
+      sync();draw();page(closet);
+      const list=$('#coat-list');list.replaceChildren();
+      for(const [id,name] of Object.entries(life.coats)){
+        const b=document.createElement('button');b.dataset.coat=id;b.dataset.form=state.form;
+        b.setAttribute('aria-pressed',String(state.coat===id));
+        b.innerHTML=art.render(stage(),true)+'<b>'+name+'</b>';
+        b.onclick=()=>{care('coat:'+id);goHome();};
+        list.append(b);
+      }
+      $('#coat-back').focus({preventScroll:true});
     }
     function journalPage(){
       sync();draw();page(journal);
       $('#pet-days').textContent='陪伴 '+state.days+' 天   ·   '+life.forms[state.form]+'   ·   接星纪录 '+state.high+' 颗';
       $('#pet-future').textContent=state.unlocked.length?'长大啦！点亮的模样可以随时换。':
-        (state.bond<6?'亲密度达到 6 会变成长耳小兔。':'')+'照顾满 3 天且亲密达到 20，按最高分长大。';
+        (state.bond<6?'亲密度达到 6 会变成小猫。':'')+'照顾满 3 天且亲密达到 20，按最高分长大。';
       const list=$('#pet-looks');
       list.replaceChildren();
-      for(const [id,how] of [['flower','萝卜 · 摸摸'],['comet','玩球 · 接星'],['cloud','洗澡 · 睡足']]){
+      for(const [id,how] of [['flower','小鱼 · 摸摸'],['comet','逗猫 · 接星'],['cloud','洗澡 · 睡足']]){
         const b=document.createElement('button');
-        b.dataset.form=id;b.disabled=!state.unlocked.includes(id);
+        b.dataset.form=id;b.dataset.coat=state.coat;b.disabled=!state.unlocked.includes(id);
         b.setAttribute('aria-pressed',String(id===state.form));
         b.innerHTML=art.render(1,true)+'<b>'+life.forms[id]+'</b><small>'+how+'</small><span>'+
           (id===state.form?'使用中':!b.disabled?'换上':state.points[id]+' 点')+'</span>';
@@ -6381,8 +7085,16 @@ const StarHopPet=(()=>{
       if(act==='sleep')art.react(friend,'reset');
       else if(!state.napUntil && !(act==='feed'&&!cookies) && !(act==='play'&&wasTired))
         art.react(friend,act==='hatch'?'pet':act);
+      if(act==='pet')purr();
       touch.emit('select');
       return words;
+    }
+    function play(){
+      sync();draw();
+      if(state.napUntil||!state.hatched)return;
+      if(state.energy<12){say('快没力气啦，吃条小鱼再玩吧。');return;}
+      page(chase);
+      dispose=StarHopChase.mount(chase,{coat:()=>state.coat,onBack:goHome,onPlay:()=>care('play')});
     }
     function launch(){
       sync();draw();
@@ -6398,11 +7110,24 @@ const StarHopPet=(()=>{
       house.showModal();house.scrollTop=0;
     }
     for(const button of house.querySelectorAll('[data-care]')){
-      button.onclick=button.dataset.care==='catch'?launch:()=>care(button.dataset.care);
+      button.onclick=button.dataset.care==='catch'?launch:button.dataset.care==='play'?play:()=>care(button.dataset.care);
     }
     friend.onclick=()=>care(!state.hatched?'hatch':state.napUntil?'sleep':'pet');
     $('#pet-close').onclick=()=>house.close();
     $('#pet-hatch').onclick=()=>care('hatch');
+    $('#pet-coat').onclick=coatPage;$('#coat-back').onclick=goHome;
+    const look=(x,y)=>{
+      friend.style.setProperty('--look-x',x.toFixed(3));
+      friend.style.setProperty('--look-y',y.toFixed(3));
+    };
+    sky.addEventListener('pointermove',e=>{
+      if(!state.hatched||state.napUntil||sky.hidden)return;
+      const b=friend.getBoundingClientRect();
+      const axis=v=>Math.max(-1,Math.min(1,v*2-1));
+      look(axis((e.clientX-b.left)/b.width),axis((e.clientY-b.top)/b.height));
+    });
+    sky.addEventListener('pointerleave',()=>look(0,0));
+    friend.addEventListener('pointercancel',()=>look(0,0));
     $('#pet-read').onclick=journalPage;
     $('#pet-back').onclick=goHome;
     $('#pet-rename').onclick=()=>rename(true);
@@ -6415,9 +7140,9 @@ const StarHopPet=(()=>{
     house.removeAttribute('aria-labelledby');
     house.addEventListener('cancel',e=>{
       if(!form.hidden){e.preventDefault();rename(false);}
-      else if(!journal.hidden||!arcade.hidden){e.preventDefault();goHome();}
+      else if(sky.hidden){e.preventDefault();goHome();}
     });
-    house.addEventListener('close',()=>page(null));
+    house.addEventListener('close',()=>{purr(true);look(0,0);page(null);});
     openBtn.onclick=loot.onclick=open;
     function refresh(){
       if(document.hidden)return;
@@ -6431,6 +7156,7 @@ const StarHopPet=(()=>{
     window.addEventListener('storage',e=>{if(e.key===key||e.key===null)refresh();});
     document.addEventListener('visibilitychange',refresh);
     sync();draw();
+    StarHopChase.follow(()=>state.coat);
     setInterval(()=>{
       if(document.hidden)return;
       if(house.open && !sky.hidden){
@@ -6446,7 +7172,7 @@ const StarHopPet=(()=>{
         loot.hidden=!played||!!(s.resumed||s.trial||s.practice);
         if(loot.hidden)return;
         sync();life.act(state,'match',Date.now());save();draw();
-        loot.innerHTML=cookie+'星饼 +2　去看小兔';
+        loot.innerHTML=cookie+'星饼 +2　去看小猫';
       }};
   }
   return {create};
@@ -6494,7 +7220,7 @@ const StarHopPet=(()=>{
     },
   });
   const turnClock=StarHopClock.create();
-  const pet=StarHopPet.create(touch,()=>{clearKeys();moreOptions.open=false;stopVoice();});
+  const pet=StarHopPet.create(touch,()=>{clearKeys();moreOptions.open=false;stopVoice();},purr);
   const baseRom = decode($('#game-data').textContent.trim());
   const defaultVoiceNote = $('#voice-note').textContent;
   const port = 0xce00, board = 0xcf00, sampleRate = 48000, audioFrames = 1024;
@@ -6564,12 +7290,34 @@ const StarHopPet=(()=>{
     }
     if(audio.state==='suspended') audio.resume().catch(()=>{});
   }
+  // Soft, alternating breaths made of band-limited noise pulses. Use the game mixer.
+  let purring=null;
+  function purr(stop=false){
+    if(purring){purring.stop();purring=null;}
+    if(stop||!sound)return;
+    unlock();
+    if(!audio || !gain)return;
+    const rate=audio.sampleRate,buf=audio.createBuffer(1,Math.floor(rate*1.25),rate);
+    const samples=buf.getChannelData(0);
+    let rumble=0;
+    for(let i=0;i<samples.length;i++){
+      const t=i/rate,breath=Math.sin(5.1*t);
+      const pulse=(t*24+.2*breath)%1;
+      rumble+=.051*((Math.random()-.5)-rumble);
+      samples[i]=(rumble*.68+.081*Math.sin(pulse*Math.PI*4))*Math.exp(-pulse*3.3)*
+        (.35+.65*Math.abs(breath))*Math.min(1,t*14,(1.25-t)*5);
+    }
+    const node=audio.createBufferSource();
+    node.buffer=buf;node.connect(gain);purring=node;
+    node.onended=()=>{node.disconnect();if(purring===node)purring=null;};
+    node.start();
+  }
   function toggleSound(force) {
     sound=force===undefined?!sound:force;
     soundButton.setAttribute('aria-pressed',String(sound));
     soundButton.querySelector('span').textContent=sound?'声音开':'声音关';
     soundButton.querySelector('use').setAttribute('href',sound?'#sound':'#mute');
-    if(sound)unlock();else stopVoice();
+    if(sound)unlock();else{stopVoice();purr(true);}
   }
   soundButton.addEventListener('click',()=>toggleSound());
 
